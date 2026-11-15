@@ -179,7 +179,11 @@ pre.cc { margin: 0; white-space: pre; }
 .llok { color: #080; margin-left: 8px; }
 .llhow { margin-top: 6px; padding: 6px 10px; background: #fffbea; border: 1px solid #d9c98a; border-radius: 8px; }
 #ll_wrap { max-width: 70em; }
+.guidewarn { background: #fff1b8; border: 1px solid #d9a400; border-radius: 8px; padding: 6px 10px; max-width: 70em; }
 .guidetab { margin: 8px 0 10px; max-width: 70em; } .guidetab td, .guidetab th { vertical-align: top; padding: 3px 8px; border-bottom: 1px solid #ddd; text-align: left; }
+#nobrowser { background: #fff1b8; border-bottom: 2px solid #d9a400; padding: 6px 12px; font-weight: bold; display: flex; gap: 10px; align-items: center; }
+#nobrowser[hidden] { display: none; }
+#nobrowser button { margin-left: auto; padding: 0 8px; }
 .peach { overflow: auto; background: #ffd9b8; border: 1px solid #999; padding: 2px 4px; }
 table.cc { border-collapse: collapse; }
 table.cc th { text-align: left; padding: 0 10px 0 0; position: sticky; top: 0; background: inherit; }
@@ -263,6 +267,7 @@ table.spots thead tr.frow button { padding: 0 6px; font-size: calc(var(--fs) * 0
 </head>
 <body>
 
+<div id="nobrowser" hidden><span><b>This browser cannot control the transceiver</b> (no Web Serial): please use <b>Google Chrome</b> or <b>Microsoft Edge</b> (also Opera, Brave). Firefox and Safari show the spots, but a click on a frequency cannot tune the TRX.</span> <button type="button" id="nobrowser_x" title="Hide">✕</button></div>
 <div id="top">
   <div class="menus">
     <span class="menu"><button class="mbtn">Configuration</button>
@@ -764,7 +769,8 @@ table.spots thead tr.frow button { padding: 0 6px; font-size: calc(var(--fs) * 0
   <div id="guide"><p class="langnav"><a href="#guide-en">English</a> · <a href="#guide-fr">Français</a></p>
 <div id="guide-en">
 <h2>User guide — CC User Web</h2>
-<p>CC User Web brings VE7CC's CC User program into a browser (Chrome or Edge), and adds transceiver control: one click on a frequency puts the TRX on that frequency <b>and in the right mode</b>.</p>
+<p>CC User Web brings VE7CC's CC User program into a browser, and adds transceiver control: one click on a frequency puts the TRX on that frequency <b>and in the right mode</b>.</p>
+<p class="guidewarn"><b>Browser: use Google Chrome or Microsoft Edge</b> (Opera and Brave work too). <b>Not Firefox, not Safari</b>: they have no Web Serial, so they cannot control the transceiver — the rest of the page works, but a click on a frequency cannot tune the TRX.</p>
 <p>The complete manual of the original CC User program, written by Gary ZL2iFB, is available from <b>Help &gt; CC User Manual (ZL2iFB, PDF)</b>
 (<a href="https://www.g4ifb.com/CC_User_Manual.pdf" target="_blank" rel="noopener">www.g4ifb.com/CC_User_Manual.pdf</a>, always the latest version).
 Its chapters on DX spots, cluster filters and node settings apply here too; the parts about Windows installation, ports and logging programs do not.</p>
@@ -854,7 +860,8 @@ The tick box «also copy the callsign to the clipboard» works with any program 
 <hr style="margin:28px 0">
 <div id="guide-fr">
 <h2>Guide de l'utilisateur — CC User Web</h2>
-<p>CC User Web reprend le programme CC User de VE7CC dans un navigateur (Chrome ou Edge) et y ajoute le pilotage du transceiver : un clic sur une fréquence met le TRX sur cette fréquence <b>et dans le bon mode</b>.</p>
+<p>CC User Web reprend le programme CC User de VE7CC dans un navigateur et y ajoute le pilotage du transceiver : un clic sur une fréquence met le TRX sur cette fréquence <b>et dans le bon mode</b>.</p>
+<p class="guidewarn"><b>Navigateur : utilisez Google Chrome ou Microsoft Edge</b> (Opera et Brave conviennent aussi). <b>Pas Firefox, pas Safari</b> : ils n'ont pas Web Serial et ne peuvent donc pas piloter le transceiver — le reste de la page fonctionne, mais un clic sur une fréquence ne peut pas régler le TRX.</p>
 <p>Le manuel complet du programme CC User d'origine, écrit par Gary ZL2iFB, s'ouvre par <b>Help &gt; CC User Manual (ZL2iFB, PDF)</b>
 (<a href="https://www.g4ifb.com/CC_User_Manual.pdf" target="_blank" rel="noopener">www.g4ifb.com/CC_User_Manual.pdf</a>, toujours la dernière version, en anglais).
 Ses chapitres sur les spots, les filtres du cluster et les réglages du nœud valent aussi ici ; ceux sur l'installation Windows, les ports et les logiciels de log, non.</p>
@@ -994,7 +1001,7 @@ function utcHHMM(d) { d = d || new Date(); return String(d.getUTCHours()).padSta
 function listParse(s) { return String(s || '').toUpperCase().split(/[\s,;]+/).map(x => x.trim()).filter(Boolean); }
 
 /* ======================= Réglages ======================= */
-const VERSION = '3.10';
+const VERSION = '3.11';
 const DEFAULTS = {
   mycall: 'ON6DP', loc: 'JO20', nodeCalls: { 'OP0P': 'ON6DP-7', 'VE7CC-1': 'ON6DP-8', 'ON0DXC': 'ON6DP-9' }, autoNodes: [], cmdNode: 'OP0P',
   rig: 'FTDX101MP', baud: 'auto', civ: '', rts: true, autoCat: false,
@@ -3369,6 +3376,7 @@ for (const b of document.querySelectorAll('.mbtn')) b.addEventListener('click', 
 document.addEventListener('click', ev => { if (!ev.target.closest('.menu')) closeMenus(); });
 const VERSION_DATE = '15 November 2026';
 const REVISIONS = [
+  ['3.11', '16-11-2026', 'Warning banner in Firefox / Safari (no Web Serial: use Chrome or Edge to control the TRX); the same note at the top of the user guide. Update check through the GitHub API.'],
   ['3.10', '16-11-2026', 'Help > Update: shows the time of the check and «You have the latest version». Published on github.com/on6dp/Web-CCuser: updates are installed from the page.'],
   ['3.9', '15-11-2026', 'Mode column (FT8, FT4, CW, SSB, RTTY, PSK…): click a mode to show only that mode, Ctrl+click to combine, click again for all modes. Narrower columns: the comment column gets the remaining width. No more orange / blue frame on spots at the VFO frequency. Checked against the CC User Manual (ZL2iFB): node buttons red / yellow / green / blue (primary), click = make primary, Ctrl+click = disconnect, right-click = Node Connections; Settings: Own and 2 dig; Country / State: Weather filter; Users: click = SH/STATION, Alt+click = Talk; LoTW / eQSL callsign check under WWV; Reflector menu. Help menu: link to the CC User Manual by ZL2iFB. 3 nodes added from the CC User dxclusters.dat (748 in all). About: link to www.cccluster.info/about. DX cluster node list refreshed every week by the server from dxcluster.info; your nodes whose address changed are shown in Config > Node Connections (Apply / Ignore). New LogLink tab (Swisslog, Log4OM, GridTracker by WSJT-X UDP; HRD, Logger32, DXLab, DX4WIN, N1MM+, OpsLog through a local DX cluster; WRL, QRZ Logbook, Ham2K by ADIF export): live status of CC User Web Link, step-by-step set-up, logging program choice and target set from the page, test spot. User guide in English then French. Text gets smaller automatically when the window is too narrow (Config > Colors / Fonts). Users tab: click a callsign = its station sheet (SH/STATION) under the list, X to close. Talk panel like CC User (Alt+click callsigns to add recipients, Clear Calls, Clear Talk) and Sysop view (Telnet Users, Nodes, logins per callsign). Alert when a LoTW / eQSL / cty.dat list is more than 3 days old (red in Settings > Updater, Help menu in red, details in Help > Update). WEB button hidden by default (Config > Node Connections to show it). Logging program link (CC User Web Link 1.5: one ccuser-link.pyw file, double-click > Install; no .bat): a frequency click sends call, frequency, mode, locator, CQ and ITU to Swisslog & co through CC User Web Link (small program on the PC, UDP WSJT-X format). Separate Date column (15 Nov), then Country & Comments. Filter boxes show the possible range: Freq follows the selected band, CQ 1-40, ITU 1-75. Sun / clock titles centred above their values. Every column width can be adjusted: drag the right edge of its title (double-click: default width).'],
   ['3.8', '15-11-2026', 'Interface in English. One click is enough on the band panel and on frequencies, even while spots keep arriving.'],
@@ -3542,6 +3550,11 @@ $('fsplus').addEventListener('click', () => setFs(2));
 setInterval(drawSun, 1000);
 $('upd_go').addEventListener('click', doUpdate);
 $('upd_check2').addEventListener('click', () => checkUpdate(true));
+if (!('serial' in navigator)) {   // Firefox, Safari : pas de Web Serial
+  let shown = true; try { shown = sessionStorage.getItem('nobrowser') !== 'x'; } catch (e) {}
+  $('nobrowser').hidden = !shown;
+  $('nobrowser_x').addEventListener('click', () => { $('nobrowser').hidden = true; try { sessionStorage.setItem('nobrowser', 'x'); } catch (e) {} });
+}
 applyS(); drawWebButtons(); drawQslLegend(); drawNodes(); renderBands();
 if (S.set.checkUpd) setTimeout(() => checkUpdate(false).then(() => { updAvail = !$('upd_go').disabled && /Update to version/.test($('upd_go').textContent); flagHelp(); }), 4000); updateVfoDisplay(); refreshWorkedStat(); drawTabBadges(); drawUpdater(); drawCountryGrid(); drawStateGrid();
 loadLists().then(() => { if (S.slog.load) reloadSpots(S.slog.hours); });
