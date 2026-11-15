@@ -994,7 +994,7 @@ function utcHHMM(d) { d = d || new Date(); return String(d.getUTCHours()).padSta
 function listParse(s) { return String(s || '').toUpperCase().split(/[\s,;]+/).map(x => x.trim()).filter(Boolean); }
 
 /* ======================= Réglages ======================= */
-const VERSION = '3.9';
+const VERSION = '3.10';
 const DEFAULTS = {
   mycall: 'ON6DP', loc: 'JO20', nodeCalls: { 'OP0P': 'ON6DP-7', 'VE7CC-1': 'ON6DP-8', 'ON0DXC': 'ON6DP-9' }, autoNodes: [], cmdNode: 'OP0P',
   rig: 'FTDX101MP', baud: 'auto', civ: '', rts: true, autoCat: false,
@@ -3369,6 +3369,7 @@ for (const b of document.querySelectorAll('.mbtn')) b.addEventListener('click', 
 document.addEventListener('click', ev => { if (!ev.target.closest('.menu')) closeMenus(); });
 const VERSION_DATE = '15 November 2026';
 const REVISIONS = [
+  ['3.10', '16-11-2026', 'Help > Update: shows the time of the check and «You have the latest version». Published on github.com/on6dp/Web-CCuser: updates are installed from the page.'],
   ['3.9', '15-11-2026', 'Mode column (FT8, FT4, CW, SSB, RTTY, PSK…): click a mode to show only that mode, Ctrl+click to combine, click again for all modes. Narrower columns: the comment column gets the remaining width. No more orange / blue frame on spots at the VFO frequency. Checked against the CC User Manual (ZL2iFB): node buttons red / yellow / green / blue (primary), click = make primary, Ctrl+click = disconnect, right-click = Node Connections; Settings: Own and 2 dig; Country / State: Weather filter; Users: click = SH/STATION, Alt+click = Talk; LoTW / eQSL callsign check under WWV; Reflector menu. Help menu: link to the CC User Manual by ZL2iFB. 3 nodes added from the CC User dxclusters.dat (748 in all). About: link to www.cccluster.info/about. DX cluster node list refreshed every week by the server from dxcluster.info; your nodes whose address changed are shown in Config > Node Connections (Apply / Ignore). New LogLink tab (Swisslog, Log4OM, GridTracker by WSJT-X UDP; HRD, Logger32, DXLab, DX4WIN, N1MM+, OpsLog through a local DX cluster; WRL, QRZ Logbook, Ham2K by ADIF export): live status of CC User Web Link, step-by-step set-up, logging program choice and target set from the page, test spot. User guide in English then French. Text gets smaller automatically when the window is too narrow (Config > Colors / Fonts). Users tab: click a callsign = its station sheet (SH/STATION) under the list, X to close. Talk panel like CC User (Alt+click callsigns to add recipients, Clear Calls, Clear Talk) and Sysop view (Telnet Users, Nodes, logins per callsign). Alert when a LoTW / eQSL / cty.dat list is more than 3 days old (red in Settings > Updater, Help menu in red, details in Help > Update). WEB button hidden by default (Config > Node Connections to show it). Logging program link (CC User Web Link 1.5: one ccuser-link.pyw file, double-click > Install; no .bat): a frequency click sends call, frequency, mode, locator, CQ and ITU to Swisslog & co through CC User Web Link (small program on the PC, UDP WSJT-X format). Separate Date column (15 Nov), then Country & Comments. Filter boxes show the possible range: Freq follows the selected band, CQ 1-40, ITU 1-75. Sun / clock titles centred above their values. Every column width can be adjusted: drag the right edge of its title (double-click: default width).'],
   ['3.8', '15-11-2026', 'Interface in English. One click is enough on the band panel and on frequencies, even while spots keep arriving.'],
   ['3.7', '15-11-2026', 'Sort on several columns (Shift+click) and a filter row under the titles (Freq 7000-7300, CQ 14-16, St MA,NY, -K to exclude…).'],
@@ -3436,7 +3437,8 @@ async function checkUpdate(verbose) {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const v = await r.json();
     const newer = String(v.version).localeCompare(VERSION, undefined, { numeric: true }) > 0;
-    el.innerHTML = 'Installed version: <b>' + VERSION + '</b> — latest version: <b>' + esc(v.version) + '</b>' + (v.notes ? '<br>' + esc(v.notes) : '');
+    el.innerHTML = 'Installed version: <b>' + VERSION + '</b> — latest version: <b>' + esc(v.version) + '</b> <span class="muted">(checked at ' + new Date().toISOString().slice(11, 19) + ' UTC)</span>' + (v.notes ? '<br>' + esc(v.notes) : '') +
+      (newer ? '' : '<br><span class="ok">You have the latest version.</span>');
     $('upd_go').disabled = !newer;
     $('upd_go').textContent = newer ? 'Update to version ' + v.version : 'Up to date';
   } catch (e) { el.textContent = 'Cannot check for updates (' + e.message + ').'; $('upd_go').disabled = false; $('upd_go').textContent = 'Update anyway'; }
