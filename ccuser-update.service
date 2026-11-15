@@ -1,0 +1,6 @@
+[Unit]
+Description=CC User Web - mise a jour depuis GitHub
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/ccuser-update

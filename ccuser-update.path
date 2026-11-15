@@ -1,0 +1,9 @@
+[Unit]
+Description=CC User Web - surveille les demandes de mise a jour de la page
+
+[Path]
+PathExists=/run/ccuser/update-request
+Unit=ccuser-update.service
+
+[Install]
+WantedBy=multi-user.target

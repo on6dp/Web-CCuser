@@ -1,0 +1,26 @@
+[Unit]
+Description=CC User Web - relais WebSocket vers telnet (OP0P, VE7CC-1)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/ccuser/cc-ws-bridge.py
+Restart=always
+RestartSec=5
+DynamicUser=yes
+RuntimeDirectory=ccuser
+RuntimeDirectoryMode=0755
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# Priorite basse et plafonds : ne jamais gener DVSwitch et les autres services
+Nice=10
+CPUWeight=20
+IOWeight=20
+MemoryHigh=80M
+MemoryMax=150M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

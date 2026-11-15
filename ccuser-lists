@@ -1,0 +1,52 @@
+#!/bin/sh
+# ccuser-lists : telecharge chaque jour les listes utilisees par CC User Web
+#   - cty.dat (country-files.com)  : pays, continents, zones de chaque indicatif
+#   - lotw.txt                      : utilisateurs LoTW actifs depuis moins d'un an
+#   - eqsl.txt                      : membres eQSL « Authenticity Guaranteed »
+#   - nodes.json                    : liste des DX clusters (dxcluster.info), une fois par semaine
+# A placer dans /etc/cron.daily/ (sans extension, executable).
+set -u
+# priorite la plus basse (CPU et disque) pour ne pas gener les autres services
+renice -n 19 -p $$ >/dev/null 2>&1
+command -v ionice >/dev/null 2>&1 && ionice -c 3 -p $$ >/dev/null 2>&1
+DIR=/var/www/ccuser/data
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+mkdir -p "$DIR"
+UA="CCUserWeb/1.0 (ON6DP)"
+
+# cty.dat
+if curl -fsSL -A "$UA" -m 120 -o "$TMP/cty.dat" https://www.country-files.com/cty/cty.dat \
+   && grep -q "Belgium" "$TMP/cty.dat"; then
+  install -m 644 "$TMP/cty.dat" "$DIR/cty.dat"
+else
+  echo "ccuser-lists: echec cty.dat" >&2
+fi
+
+# LoTW : CALL,AAAA-MM-JJ,HH:MM:SS -> indicatifs actifs < 365 jours
+LIM=$(date -d '-365 days' +%F)
+if curl -fsSL -A "$UA" -m 600 -o "$TMP/lotw.csv" https://lotw.arrl.org/lotw-user-activity.csv; then
+  awk -F, -v lim="$LIM" '$2 >= lim { print toupper($1) }' "$TMP/lotw.csv" | tr -d '\r' | sort -u > "$TMP/lotw.txt"
+  if [ "$(wc -l < "$TMP/lotw.txt")" -gt 10000 ]; then install -m 644 "$TMP/lotw.txt" "$DIR/lotw.txt"; else echo "ccuser-lists: liste LoTW trop courte" >&2; fi
+else
+  echo "ccuser-lists: echec LoTW" >&2
+fi
+
+# eQSL AG
+if curl -fsSL -A "$UA" -m 300 -o "$TMP/ag.txt" https://www.eqsl.cc/qslcard/DownloadedFiles/AGMemberList.txt; then
+  tr -d '\r' < "$TMP/ag.txt" | tr 'a-z' 'A-Z' | grep -E '^[A-Z0-9/]+$' | sort -u > "$TMP/eqsl.txt"
+  if [ "$(wc -l < "$TMP/eqsl.txt")" -gt 10000 ]; then install -m 644 "$TMP/eqsl.txt" "$DIR/eqsl.txt"; else echo "ccuser-lists: liste eQSL trop courte" >&2; fi
+else
+  echo "ccuser-lists: echec eQSL" >&2
+fi
+# Liste des DX clusters : une fois par semaine (fichier absent ou de plus de 6 jours)
+NODES="$DIR/nodes.json"
+if [ ! -s "$NODES" ] || [ -n "$(find "$NODES" -mtime +6 2>/dev/null)" ]; then
+  if curl -fsSL -A "$UA" -m 120 -o "$TMP/telnet.html" https://www.dxcluster.info/telnet/index.php \
+     && python3 /opt/ccuser/ccuser-nodes.py "$TMP/telnet.html" "$TMP/nodes.json" >/dev/null; then
+    install -m 644 "$TMP/nodes.json" "$NODES"
+  else
+    echo "ccuser-lists: echec liste des DX clusters (ancienne liste gardee)" >&2
+  fi
+fi
+exit 0

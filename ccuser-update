@@ -1,0 +1,43 @@
+#!/bin/sh
+# ccuser-update : installe la derniere version de CC User Web depuis GitHub (on6dp/Web-CCuser).
+# Lance par systemd (ccuser-update.path) quand la page demande une mise a jour, ou a la main.
+set -u
+REPO=on6dp/Web-CCuser
+WWW=/var/www/ccuser
+STATE=$WWW/update.json
+FLAG=/run/ccuser/update-request
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+rm -f "$FLAG"
+state() { printf '{"state":"%s","message":"%s","version":"%s","time":"%s"}\n' "$1" "$2" "${3:-}" "$(date -u +%FT%TZ)" > "$STATE"; chmod 644 "$STATE"; }
+fail() { state error "$1"; echo "ccuser-update: $1" >&2; exit 1; }
+
+state running "Telechargement depuis GitHub"
+curl -fsSL -m 120 -o "$TMP/src.tar.gz" "https://codeload.github.com/$REPO/tar.gz/refs/heads/main" || fail "telechargement impossible"
+tar -xzf "$TMP/src.tar.gz" -C "$TMP" || fail "archive illisible"
+SRC=$(find "$TMP" -mindepth 1 -maxdepth 1 -type d | head -n 1)
+[ -f "$SRC/index.html" ] && grep -q "CC User Web" "$SRC/index.html" || fail "index.html absent ou invalide"
+python3 -m py_compile "$SRC/cc-ws-bridge.py" 2>/dev/null || fail "relais cc-ws-bridge.py invalide"
+VER=$(sed -n 's/.*"version"[^"]*"\([^"]*\)".*/\1/p' "$SRC/version.json" | head -n 1)
+[ -n "$VER" ] || fail "version.json invalide"
+
+state running "Installation de la version $VER" "$VER"
+install -m 644 "$SRC/index.html" "$WWW/index.html"
+install -m 644 "$SRC/version.json" "$WWW/version.json"
+if [ -d "$SRC/pc" ]; then mkdir -p "$WWW/pc"; for f in "$SRC"/pc/*; do install -m 644 "$f" "$WWW/pc/"; done; fi
+install -m 644 "$SRC/cc-ws-bridge.py" /opt/ccuser/cc-ws-bridge.py
+[ -f "$SRC/ccuser-nodes.py" ] && install -m 644 "$SRC/ccuser-nodes.py" /opt/ccuser/ccuser-nodes.py
+[ -f "$SRC/ccuser-lists" ] && install -m 755 "$SRC/ccuser-lists" /etc/cron.daily/ccuser-lists
+for u in cc-ws-bridge.service ccuser-update.service ccuser-update.path; do
+  [ -f "$SRC/$u" ] && install -m 644 "$SRC/$u" /etc/systemd/system/$u
+done
+systemctl daemon-reload
+if [ -f "$SRC/ccuser-nginx.conf" ] && ! cmp -s "$SRC/ccuser-nginx.conf" /etc/nginx/snippets/ccuser-nginx.conf; then
+  cp /etc/nginx/snippets/ccuser-nginx.conf "$TMP/nginx.bak" 2>/dev/null
+  install -m 644 "$SRC/ccuser-nginx.conf" /etc/nginx/snippets/ccuser-nginx.conf
+  if nginx -t 2>/dev/null; then systemctl reload nginx; else cp "$TMP/nginx.bak" /etc/nginx/snippets/ccuser-nginx.conf; fi
+fi
+[ -f "$SRC/ccuser-update" ] && install -m 755 "$SRC/ccuser-update" /usr/local/sbin/ccuser-update.new && mv /usr/local/sbin/ccuser-update.new /usr/local/sbin/ccuser-update
+state done "Version $VER installee" "$VER"
+systemctl restart cc-ws-bridge
+exit 0
