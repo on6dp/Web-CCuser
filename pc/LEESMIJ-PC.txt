@@ -1,0 +1,75 @@
+﻿CC User Web Link — de aangeklikte spot naar het logprogramma sturen
+===================================================================
+
+Waarvoor dient het
+------------------
+In CC User Web stemt een klik op de frequentie van een spot de TRX af.
+Met CC User Web Link stuurt dezelfde klik ook naar het logprogramma:
+roepnaam, frequentie, mode en locator van de DX.
+Het logprogramma (Swisslog, Log4OM, HRD Logbook, N1MM+, GridTracker…)
+ontvangt ze alsof ze van WSJT-X kwamen (UDP) en vult zijn QSO-invoer in.
+U hoeft alleen nog het QSO te maken en op te slaan.
+
+CQ en ITU: het WSJT-X-formaat heeft daar geen vakje voor. Het logprogramma
+berekent ze zelf uit de roepnaam (zijn landenbestand).
+
+1. Python installeren (één keer)
+--------------------------------
+- Ga naar https://www.python.org/downloads/ en installeer de nieuwste versie.
+- Vink tijdens de installatie « Add python.exe to PATH » aan.
+
+2. CC User Web Link installeren (één keer)
+------------------------------------------
+- Download in CC User Web, tabblad LogLink, het bestand ccuser-link.pyw
+  (vraagt de browser het, kies dan « Behouden »).
+- Dubbelklik op ccuser-link.pyw: er opent een klein venster,
+  klik op « Installeren / bijwerken ».
+- Klaar: het draait op de achtergrond, ZONDER venster, en start vanzelf
+  bij elke aanmelding in Windows (snelkoppeling in de map Opstarten).
+  Geen .bat-bestand, geen wijziging in het register.
+  Het wordt gekopieerd naar %LOCALAPPDATA%\CCUserLink, zonder beheerdersrechten.
+
+3. Stoppen of verwijderen
+-------------------------
+- Dubbelklik opnieuw op ccuser-link.pyw: knoppen « Stoppen »
+  (tot de volgende aanmelding in Windows) en « Verwijderen ».
+- Instellingen: tabblad LogLink van de pagina (of %LOCALAPPDATA%\CCUserLink\ccuser-link.ini).
+- Logbestand (verstuurde spots, fouten): %LOCALAPPDATA%\CCUserLink\ccuser-link.log
+
+4. De twee manieren om de spot door te geven
+--------------------------------------------
+- UDP in WSJT-X-formaat: Swisslog, Log4OM, GridTracker vullen hun
+  QSO-invoer zelf in.
+- Lokale mini-DX-cluster (telnet 127.0.0.1, poort 7310): HRD, Logger32,
+  SpotCollector (DXLab), DX4WIN, N1MM+, OpsLog… verbinden ermee zoals met
+  een echte cluster; de aangeklikte spot verschijnt bovenaan hun
+  clustervenster, één klik erop vult de invoer.
+- Alles wordt ingesteld in het tabblad LogLink van de pagina. De details per
+  logprogramma staan in de hulp van de pagina: Help > Version 3 Help,
+  hoofdstuk 7 (Nederlands).
+
+5. Swisslog instellen
+---------------------
+- Options | Digital Modes-Interface > WSJT-X / JTDX / MSHV / JS8Call UDP
+  Settings: neem het IP-adres en de poort van de regel « Main » over in
+  « WSJT-X UDP to » van het tabblad LogLink en klik op Apply.
+  Neem NIET de poort van de kolom « Redirection ».
+- De UDP-knop van Swisslog moet groen zijn.
+
+6. CC User Web instellen
+------------------------
+- Tabblad LogLink: vink « on a frequency click, send the spot … to the
+  logging program » aan en klik op « Send a test spot ».
+  De balk bovenaan moet groen zijn.
+- De eerste keer kan Chrome vragen om toegang tot de apps op dit apparaat:
+  antwoord « Toestaan ».
+- Klik in de DX-lijst op de FREQUENTIE van de spot, niet op de roepnaam.
+
+Goed om weten
+-------------
+- De frequentie: het logprogramma leest de frequentie meestal via zijn
+  eigen CAT-verbinding met de TRX. Een COM-poort kan maar door één programma
+  gebruikt worden: als CC User Web de poort van de TRX gebruikt, kan het
+  logprogramma die niet tegelijk openen.
+- Meerdere logprogramma's of een andere poort: tabblad LogLink, veld
+  « WSJT-X UDP to » (meerdere doelen mogelijk, gescheiden door komma's).

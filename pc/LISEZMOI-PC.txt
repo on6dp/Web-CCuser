@@ -7,11 +7,11 @@ Dans CC User Web, un clic sur la fréquence d'un spot règle le TRX.
 Avec CC User Web Link, le même clic envoie aussi au logiciel de log :
 indicatif, fréquence, mode et locator du DX.
 Le logiciel de log (Swisslog, Log4OM, HRD Logbook, N1MM+, GridTracker…)
-les reçoit comme s'ils venaient de WSJT-X (UDP, port 2237) et remplit
-sa fenêtre de saisie du QSO. Vous n'avez plus qu'à faire le QSO et l'enregistrer.
+les reçoit comme s'ils venaient de WSJT-X (UDP) et remplit sa fenêtre de
+saisie du QSO. Vous n'avez plus qu'à faire le QSO et l'enregistrer.
 
-CQ et ITU : le format WSJT-X n'a pas de case pour eux. Swisslog les calcule
-lui-même à partir de l'indicatif (sa base des pays), comme d'habitude.
+CQ et ITU : le format WSJT-X n'a pas de case pour eux. Le logiciel de log
+les calcule lui-même à partir de l'indicatif (sa base des pays).
 
 1. Installer Python (une seule fois)
 ------------------------------------
@@ -28,8 +28,6 @@ lui-même à partir de l'indicatif (sa base des pays), comme d'habitude.
   seul à chaque ouverture de session Windows (raccourci dans le dossier
   Démarrage). Pas de fichier .bat, pas de modification du Registre.
   Il est copié dans %LOCALAPPDATA%\CCUserLink, sans droits administrateur.
-- Une ancienne installation par .bat (versions 1.1 à 1.4) est nettoyée
-  automatiquement.
 
 3. Arrêter ou retirer
 ---------------------
@@ -40,37 +38,38 @@ lui-même à partir de l'indicatif (sa base des pays), comme d'habitude.
 
 4. Les deux façons de passer le spot
 ------------------------------------
-- UDP au format WSJT-X (port 2237) : Swisslog, Log4OM, GridTracker remplissent
-  seuls leur saisie de QSO.
+- UDP au format WSJT-X : Swisslog, Log4OM, GridTracker remplissent seuls
+  leur saisie de QSO.
 - Mini DX cluster local (telnet 127.0.0.1, port 7310) : HRD, Logger32,
   SpotCollector (DXLab), DX4WIN, N1MM+, OpsLog… s'y connectent comme à un
   vrai cluster ; le spot cliqué apparaît en tête de leur fenêtre cluster,
   un clic dessus remplit la saisie.
-- Tout se règle dans l'onglet LogLink de la page.
+- Tout se règle dans l'onglet LogLink de la page. Le détail pour chaque
+  logiciel de log est dans l'aide de la page : Help > Version 3 Help,
+  chapitre 7.
 
 5. Régler Swisslog
 ------------------
-- Dans Swisslog, activez la liaison avec WSJT-X / JTDX (UDP) comme instance
-  « Main », adresse 127.0.0.1, port 2237 (voir l'aide de Swisslog,
-  chapitre « Digital Modes programs »).
-- Si vous utilisez déjà WSJT-X avec Swisslog, rien à changer : les deux
-  peuvent envoyer vers le même port.
+- Options | Digital Modes-Interface > WSJT-X / JTDX / MSHV / JS8Call
+  Réglages UDP : recopiez l'Adresse IP et le Port de la ligne « Principale »
+  dans « WSJT-X UDP to » de l'onglet LogLink, puis cliquez sur Apply.
+  Ne prenez PAS le port de la colonne « Redirection ».
+- Le bouton UDP de Swisslog doit être vert.
 
 6. Régler CC User Web
 ---------------------
-- Config > Ports / Logging Program : cochez « on a frequency click, send the
-  spot … to the logging program », port 52100, puis cliquez sur Test.
-  Le message « OK — CC User Web Link 1.0 … » doit apparaître.
+- Onglet LogLink : cochez « on a frequency click, send the spot … to the
+  logging program », puis cliquez sur « Send a test spot ».
+  Le bandeau du haut doit être vert.
 - La première fois, Chrome peut demander l'autorisation d'accéder aux
   applications de cet appareil : répondez « Autoriser ».
+- Dans la liste DX, cliquez sur la FRÉQUENCE du spot, pas sur l'indicatif.
 
 Bon à savoir
 ------------
-- La fréquence : Swisslog prend en général la fréquence par sa propre liaison
-  CAT avec le TRX. Or un port COM ne peut servir qu'à un seul programme :
-  si CC User Web tient le port du TRX, Swisslog ne peut pas l'ouvrir en même
-  temps. La fréquence est quand même envoyée dans le message WSJT-X ;
-  si Swisslog ne la reprend pas, dites-le, il existe d'autres solutions.
-- Autre logiciel de log ou autre port : modifiez udp_targets dans
-  ccuser-link.ini (plusieurs cibles possibles, séparées par des virgules),
-  puis relancez-le (double-clic sur ccuser-link.pyw > Installer / mettre à jour).
+- La fréquence : le logiciel de log prend en général la fréquence par sa
+  propre liaison CAT avec le TRX. Or un port COM ne peut servir qu'à un seul
+  programme : si CC User Web tient le port du TRX, le logiciel de log ne
+  peut pas l'ouvrir en même temps.
+- Plusieurs logiciels de log ou un autre port : onglet LogLink, champ
+  « WSJT-X UDP to » (plusieurs cibles possibles, séparées par des virgules).

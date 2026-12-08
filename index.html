@@ -586,7 +586,7 @@ table.spots thead tr.frow button { padding: 0 6px; font-size: calc(var(--fs) * 0
       <li>Download <a href="pc/ccuser-link.pyw" download><b>ccuser-link.pyw</b></a> (if the browser asks, choose «Keep»), double-click it and click <b>Install / update</b>.</li>
       <li>That's all: this tab turns green by itself within a few seconds. It then starts with Windows (Startup folder), without a window.</li>
     </ol>
-    <p class="note">To stop or remove it: double-click <i>ccuser-link.pyw</i> again and choose <b>Stop</b> or <b>Uninstall</b>. No .bat file, no registry change. Help in French: <a href="pc/LISEZMOI-PC.txt" target="_blank">LISEZMOI-PC.txt</a>.</p>
+    <p class="note">To stop or remove it: double-click <i>ccuser-link.pyw</i> again and choose <b>Stop</b> or <b>Uninstall</b>. No .bat file, no registry change. Instructions: <a href="pc/README-PC.txt" target="_blank">English</a> · <a href="pc/LISEZMOI-PC.txt" target="_blank">Français</a> · <a href="pc/LEESMIJ-PC.txt" target="_blank">Nederlands</a> · <a href="pc/LIESMICH-PC.txt" target="_blank">Deutsch</a>.</p>
   </fieldset>
 
   <fieldset class="llstep" id="ll_s2"><legend><span class="llnum">2</span> Your logging program <span class="llok"></span></legend>
@@ -739,7 +739,7 @@ table.spots thead tr.frow button { padding: 0 6px; font-size: calc(var(--fs) * 0
     <span></span>
     <div><p class="note" style="margin:0"><b>Step-by-step set-up and live status: tab <a href="#" id="lk_gotab">LogLink</a>.</b><br>A web page cannot talk to the programs on your PC by itself. <b>CC User Web Link</b> is a small program that runs on the PC:
         it receives the clicked spot and passes it to the logging program over UDP in the WSJT-X format (port 2237), which Swisslog, Log4OM, HRD Logbook, N1MM+, GridTracker… understand.
-        Download <a href="pc/ccuser-link.pyw" download>ccuser-link.pyw</a>, double-click it and click <b>Install / update</b>: it then runs in the background, without a window, and starts with Windows — instructions: <a href="pc/LISEZMOI-PC.txt" target="_blank">LISEZMOI-PC.txt</a>.<br>
+        Download <a href="pc/ccuser-link.pyw" download>ccuser-link.pyw</a>, double-click it and click <b>Install / update</b>: it then runs in the background, without a window, and starts with Windows — instructions: <a href="pc/README-PC.txt" target="_blank">EN</a> · <a href="pc/LISEZMOI-PC.txt" target="_blank">FR</a> · <a href="pc/LEESMIJ-PC.txt" target="_blank">NL</a> · <a href="pc/LIESMICH-PC.txt" target="_blank">DE</a>.<br>
         Spot stream for the logging program's own cluster window: connect it to op0p.be port 8000.</p>
     </div>
     <h4 style="grid-column: 1 / 3" id="cfg-spotlog">Dx Spot Log File</h4>
@@ -766,7 +766,7 @@ table.spots thead tr.frow button { padding: 0 6px; font-size: calc(var(--fs) * 0
     <p id="upd_lists"></p>
     <p><button id="upd_check2">Check</button> <button id="upd_go">Update</button></p>
   </fieldset>
-  <div id="guide"><p class="langnav"><a href="#guide-en">English</a> · <a href="#guide-fr">Français</a></p>
+  <div id="guide"><p class="langnav"><a href="#guide-en">English</a> · <a href="#guide-fr">Français</a> · <a href="#guide-nl">Nederlands</a> · <a href="#guide-de">Deutsch</a></p>
 <div id="guide-en">
 <h2>User guide — CC User Web</h2>
 <p>CC User Web brings VE7CC's CC User program into a browser, and adds transceiver control: one click on a frequency puts the TRX on that frequency <b>and in the right mode</b>.</p>
@@ -948,6 +948,189 @@ Une page web ne peut pas parler seule aux programmes du PC : un petit programme,
 <p>Bon à savoir : le logiciel de log lit en général la fréquence sur le TRX par sa propre liaison CAT, mais un port COM ne peut être ouvert que par un seul programme — si cette page tient le port du TRX, le logiciel de log ne peut pas l'ouvrir en même temps.
 La case « also copy the callsign to the clipboard » marche avec n'importe quel programme (Ctrl+V). Le journal du petit programme est dans <code>%LOCALAPPDATA%\CCUserLink\ccuser-link.log</code> ; ses réglages (adresse et port UDP du logiciel de log, plusieurs cibles possibles) sont dans <code>ccuser-link.ini</code>, dans le même dossier.</p>
 </div>
+<hr style="margin:28px 0">
+<div id="guide-nl">
+<h2>Gebruikershandleiding — CC User Web</h2>
+<p>CC User Web brengt het programma CC User van VE7CC naar de browser en voegt besturing van de transceiver toe: één klik op een frequentie zet de TRX op die frequentie <b>en in de juiste mode</b>.</p>
+<p class="guidewarn"><b>Browser: gebruik Google Chrome of Microsoft Edge</b> (Opera en Brave werken ook). <b>Niet Firefox, niet Safari</b>: die hebben geen Web Serial en kunnen de transceiver dus niet besturen — de rest van de pagina werkt, maar een klik op een frequentie kan de TRX niet afstemmen.</p>
+<p>De volledige handleiding van het oorspronkelijke programma CC User, geschreven door Gary ZL2iFB, opent u via <b>Help &gt; CC User Manual (ZL2iFB, PDF)</b>
+(<a href="https://www.g4ifb.com/CC_User_Manual.pdf" target="_blank" rel="noopener">www.g4ifb.com/CC_User_Manual.pdf</a>, altijd de nieuwste versie, in het Engels).
+De hoofdstukken over DX-spots, clusterfilters en node-instellingen gelden ook hier; die over de installatie onder Windows, poorten en logprogramma's niet.</p>
+
+<h3>1. Eerste start</h3>
+<ol>
+  <li><b>Config &gt; User Info</b>: uw roepnaam, naam, QTH, locator en indien mogelijk breedte- / lengtegraad (voor de kolommen Deg / km en zonsopgang / zonsondergang).</li>
+  <li><b>Config &gt; Node Connections</b>: één login-roepnaam per node, met een andere SSID (bv. ON6DP-7, ON6DP-8…) — en een andere dan die van CC User als dat tegelijk draait, anders verbreekt de node de ene verbinding na de andere. Vink «Auto» aan voor de nodes die verbinden bij het openen van de pagina. <b>Select Telnet Cluster</b> toont de DX-clusters die u met één klik kunt toevoegen.</li>
+  <li><b>Config &gt; Transceiver</b>: kies uw TRX (FTDX101MP…), klik dan rechtsboven op <b>Connect TRX</b> en kies de <b>Enhanced COM Port</b>.</li>
+  <li>Node-knoppen bovenaan: <b>rood</b> = niet verbonden, <b>geel</b> = bezig met inloggen, <b>groen</b> = verbonden, <b>blauw</b> = hoofdnode (ontvangt de commando's, Ask / Tell, Talk, Ann, Spot). Klik: verbinden / hoofdnode maken; <b>Ctrl+klik</b>: verbinding verbreken; <b>rechtsklik</b>: Node Connections.</li>
+</ol>
+
+<h3>2. De DX-lijst</h3>
+<ul>
+  <li><b>Klik op de frequentie</b>: de TRX gaat naar de frequentie en schakelt naar de mode van de spot (FT8 / FT4 / PSK → DATA-U, RTTY → RTTY-L, CW → CW, fonie → LSB onder 10 MHz, USB erboven). De mode komt uit het commentaar van de spot, anders uit het bandplan van IARU Regio 1.</li>
+  <li>Als <b>CC User Web Link</b> op de pc draait (hoofdstuk 7), vult dezelfde klik ook het logprogramma (Swisslog…) in met roepnaam, frequentie, mode en locator.</li>
+  <li><b>Ctrl+klik</b>: hetzelfde op de andere ontvanger (SUB / VFO-B van de FTDX101). <b>Rechtsklik</b> op de frequentie: zelf de mode kiezen.</li>
+  <li>Kolom <b>Mode</b> (FT8, FT4, CW, SSB, RTTY, PSK…): klik op een mode om alleen die mode te tonen, klik er opnieuw op voor alle modes, Ctrl+klik om er meerdere te combineren.</li>
+  <li><b>Klik</b> op een regel: selecteert die (zonsopgang / -ondergang bij de DX bovenaan, knop Log, Talk). <b>Dubbelklik</b> op de roepnaam: pagina op QRZ.com (of andere, Config &gt; Dx Call Lookup).</li>
+  <li><b>Sorteren</b>: klik op een kolomtitel; nogmaals klikken voor omgekeerde volgorde, een derde keer voor de volgorde van aankomst. <b>Shift+klik</b> op een andere titel voegt een tweede sortering toe.</li>
+  <li><b>Kolombreedte</b>: sleep de rechterrand van een kolomtitel; dubbelklik op die rand voor de standaardbreedte. Help &gt; Find/Reset Forms zet alle breedtes terug.</li>
+  <li><b>Kolomfilters</b> (de vakjes onder de titels, de grijze tekst toont het mogelijke bereik): Freq <code>7000-7300</code>, CQ <code>14-16</code>, St <code>MA,NY</code>, DxQTH <code>-K,-DL</code> om uit te sluiten, commentaar <code>FT8</code>. ✕ wist ze.</li>
+  <li>Tekens vóór de roepnaam: <b>+</b> LoTW, <b>-</b> eQSL, <b>=</b> beide. Achtergrondkleur: rood = nieuw land, oranje = nieuwe band, geel = nieuwe mode, groen = gevolgde roepnaam (tabblad Alarms).</li>
+  <li>Rechterpaneel: vakjes <b>DX</b> en <b>Skimmer</b>, <b>Lock</b> (bevriest de lijst), banden (klik = alleen deze band, Ctrl+klik = band toevoegen, ALL = alle banden) met de getoonde / ontvangen spots, <b>Alarm</b> (zet het geluid uit), WWV-waarden, en een vakje om na te gaan of een roepnaam <b>LoTW / eQSL</b> gebruikt.</li>
+  <li><b>Tekstgrootte</b>: A− / A+ linksonder; als het venster te smal is, wordt de tekst automatisch kleiner (Config &gt; Colors / Fonts).</li>
+</ul>
+
+<h3>3. De tabbladen</h3>
+<ul>
+  <li><b>Settings</b>: uw instellingen <i>op de node</i> (DX Spots, BoB, State, CQ, Grid, ITU, WWV, WCY, Announce, Wx, Talk, Bell, Logins, Self, Skimmer, Own, 2 dig, aanvaarde modes) en User Information. <b>Ask Cluster</b> leest de node uit, <b>Tell Cluster</b> stuurt de wijzigingen en controleert of de node ze aanvaard heeft. Display Options bepaalt wat er in het blauwe venster bovenaan verschijnt.</li>
+  <li><b>Country / State</b>: filters van de node per land of staat (Spotter, DX, Announce, Weather), Pass of Reject. <b>Set</b> past het filter toe in de pagina, <b>Tell Cluster</b> stuurt het naar de node.</li>
+  <li><b>Bands</b>: het band- / modefilter van de node (Reject of Pass), en Missed Spots (laatste spots die bij het verbinden worden opgevraagd).</li>
+  <li><b>Users</b>: Talk, Sysop, Skimmers, All Users, Nodes, Locals +, Locals. Klik op een roepnaam: de stationsfiche onder de lijst (X sluit ze). <b>Talk</b> opent het gesprekspaneel: <b>Alt+klik</b> op roepnamen om ze toe te voegen, typ het bericht, Enter; Clear Calls / Clear Talk. Rechts: Local Logins (Node, Clear, &gt;Time).</li>
+  <li><b>WWV</b>: geschiedenis van WWV / WCY (rood als K ≥ 4). <b>Login</b>: welkomstbericht van elke node. <b>Ann</b>: aankondigingen en «BoB»-spots. <b>Mail</b>: de DX-bulletins van de node. <b>Talk</b>: alle talk-berichten.</li>
+  <li><b>Alarms</b>: import van uw ADIF-log (Swisslog) voor nieuwe landen / banden / modes, frequentiebereiken, te volgen roepnamen of staten, geluid en melding.</li>
+  <li><b>Log</b>: eenvoudig logboek, ingevuld vanuit de geselecteerde spot en de TRX; ADIF-export om in Swisslog in te lezen.</li>
+  <li><b>LogLink</b>: koppeling met uw logprogramma (hoofdstuk 7).</li>
+  <li><b>Config</b>: instellingen van de pagina (zie het menu Configuration).</li>
+</ul>
+
+<h3>4. Menu's</h3>
+<ul>
+  <li><b>Configuration</b>: User Info, Node Connections, Colors / Fonts, Alarm Setup, Bands, Dx Call Lookup, Dx Display Format (kolommen), Dx Spot Log File, Reject Ann or Dx Spots, Web Setup, Transceiver, Ports / Logging Program.</li>
+  <li><b>Set</b>: Check For Updates, zonsopgang / -ondergang, logins op de nodes, LoTW / eQSL, Reject All Except LoTW + eQSL, Get DX Spots, automatisch openen van alarmen en talks, Auto Show/Filters/Settings, Auto Start, Auto Get Missed Spots, skimmer-dubbels, Debug.</li>
+  <li><b>Reflector</b>: de hulpgroep van CC User (groups.io).</li>
+  <li><b>Help</b>: About, deze handleiding, de CC User Manual (ZL2iFB), Find/Reset Forms, Program Revisions, Update.</li>
+</ul>
+
+<h3>5. Transceiver (FTDX101MP)</h3>
+<ul>
+  <li>USB-kabel, Yaesu-stuurprogramma «Virtual COM Port». Kies in Chrome de <b>Enhanced COM Port</b>; de Standard COM Port dient voor de PTT.</li>
+  <li>Menu van de TRX: om het even welke CAT RATE (de pagina vindt die zelf), CAT RTS op ON, en «Signal RTS: on» in Config.</li>
+  <li>Een seriële poort kan maar door één programma gebruikt worden: sluit WSJT-X of Swisslog als die deze poort gebruiken.</li>
+</ul>
+
+<h3>6. Updates en lijsten</h3>
+<p><b>Help &gt; Update</b>: <b>Check</b> vergelijkt uw versie met de laatst gepubliceerde; <b>Update</b> vraagt de server die te installeren, daarna herlaadt de pagina vanzelf. Uw instellingen, logboek en bewaarde spots blijven ongemoeid (ze staan in de browser).</p>
+<p><b>Lijsten</b>: de server downloadt elke nacht cty.dat (landen) en de lijsten van LoTW- en eQSL-gebruikers, en elke week de lijst van DX-clusters (dxcluster.info) — u hoeft niets te doen.
+Is een lijst ouder dan 3 dagen, dan wordt de teller rood in Settings &gt; Updater, wordt het menu Help rood (<b>Help (lists)</b>) en vermeldt Help &gt; Update welk commando u op de VPS moet uitvoeren.
+Is het adres van een van <i>uw</i> nodes gewijzigd in de nieuwe lijst, dan toont Config &gt; Node Connections dat met <b>Apply</b> / <b>Ignore</b>.</p>
+
+<h3>7. Logprogramma (Swisslog, Log4OM, HRD…)</h3>
+<p><b>Alles staat in het tabblad LogLink</b>: de live status (groen = het werkt), de 4 stappen, de instellingen en een testknop.
+De aangeklikte spot wordt op twee manieren tegelijk doorgegeven: via <b>WSJT-X UDP</b> (Swisslog, Log4OM, GridTracker vullen hun QSO-invoer zelf in) en via een <b>lokale DX-cluster</b> op 127.0.0.1 poort 7310 (HRD, Logger32, DXLab SpotCollector, DX4WIN, N1MM+, OpsLog… tonen de spot bovenaan hun clustervenster — één klik daar vult hun QSO-invoer).
+World Radio League, QRZ Logbook en Ham2K kunnen niet live ingevuld worden: gebruik de ADIF-export van het tabblad Log.</p>
+<p>Een klik op de frequentie van een spot kan ook de QSO-invoer van uw logprogramma invullen met <b>roepnaam, frequentie, mode en locator</b> (de CQ- en ITU-zones berekent het logprogramma zelf uit de roepnaam).
+Een webpagina kan zelf niet met de programma's op uw pc praten; daarom draait er een klein hulpprogramma op de pc, <b>CC User Web Link</b>, dat de spot via UDP doorgeeft in het formaat van WSJT-X, dat Swisslog, Log4OM, HRD Logbook, N1MM+, GridTracker… begrijpen.</p>
+<ol>
+  <li><b>Python</b> moet op de pc geïnstalleerd zijn (python.org, vink «Add python.exe to PATH» aan).</li>
+  <li>Download in het tabblad <b>LogLink</b> het bestand <b>ccuser-link.pyw</b>, dubbelklik erop en klik op <b>Installeren / bijwerken</b>.
+      Daarna draait het op de achtergrond, <b>zonder venster</b>, en start het mee met Windows (map Opstarten — geen .bat, geen wijziging in het register). Dubbelklik opnieuw op het bestand om het te <b>Stoppen</b> of te <b>Verwijderen</b>.</li>
+  <li>In uw <b>logprogramma</b>: zie de tabel hieronder.</li>
+  <li>In deze pagina, tabblad <b>LogLink</b>: vink «on a frequency click, send the spot…» aan en klik op <b>Send a test spot</b> — de balk bovenaan moet groen zijn. Vraagt Chrome toegang tot de apps op dit apparaat, antwoord dan <b>Toestaan</b>.</li>
+  <li>Klik in de DX-lijst op de <b>frequentie</b> van een spot — <b>niet op de roepnaam</b> (een klik op de roepnaam selecteert alleen de regel, een dubbelklik opent QRZ.com): de QSO-invoer van het logprogramma wordt ingevuld; sla het QSO daar zoals gewoonlijk op.</li>
+</ol>
+<table class="list guidetab"><thead><tr><th>Logprogramma</th><th>Manier</th><th>Wat er in te stellen</th></tr></thead><tbody>
+<tr><td><b>Swisslog</b></td><td>WSJT-X UDP</td><td><i>Options | Digital Modes-Interface &gt; WSJT-X / JTDX / MSHV / JS8Call UDP Settings</i>: neem het <b>IP-adres</b> en de <b>poort</b> van de regel <b>Main</b> over in «WSJT-X UDP to» van LogLink — niet de poort van de kolom <b>Redirection</b>. De UDP-knop van Swisslog moet groen zijn. Swisslog vult zelf roepnaam, mode en locator in.</td></tr>
+<tr><td><b>Log4OM 2</b></td><td>WSJT-X UDP</td><td><i>Settings &gt; Program Configuration &gt; Connections</i>: voeg een <b>UDP inbound</b>-verbinding toe van het type <b>JT_MESSAGE</b>, met dezelfde poort als in LogLink.</td></tr>
+<tr><td><b>GridTracker</b></td><td>WSJT-X UDP</td><td>Luistert standaard op poort 2237; kan doorsturen naar een ander programma.</td></tr>
+<tr><td><b>HRD Logbook, Logger32, DX4WIN, N1MM+, OpsLog</b></td><td>lokale DX-cluster</td><td>Voeg in het DX-cluster- / telnetvenster van het programma een cluster toe: <b>127.0.0.1</b>, poort <b>7310</b> («Local DX cluster» in LogLink), uw roepnaam als login. De aangeklikte spot verschijnt bovenaan het clustervenster: klik hem daar aan om de QSO-invoer te vullen.</td></tr>
+<tr><td><b>DXLab Suite</b></td><td>lokale DX-cluster</td><td><i>SpotCollector &gt; Configuration &gt; Spot Sources</i>, een vrije regel in het kader <b>Telnet DXClusters</b>: host 127.0.0.1, poort 7310, uw roepnaam als gebruikersnaam.</td></tr>
+<tr><td><b>World Radio League, QRZ Logbook, Ham2K PoLo</b></td><td>geen</td><td>Die kunnen niet live ingevuld worden: gebruik de ADIF-export van het tabblad <b>Log</b> en lees het bestand in.</td></tr>
+</tbody></table>
+<p>Goed om weten: het logprogramma leest de frequentie meestal via zijn eigen CAT-verbinding van de TRX, maar een COM-poort kan maar door één programma geopend worden — als deze pagina de poort van de TRX gebruikt, kan het logprogramma die niet tegelijk openen.
+Het vakje «also copy the callsign to the clipboard» werkt met elk programma (Ctrl+V). Het logbestand van het hulpprogramma staat in <code>%LOCALAPPDATA%\CCUserLink\ccuser-link.log</code>; de instellingen (UDP-adres en -poort van het logprogramma, meerdere doelen mogelijk) in <code>ccuser-link.ini</code> in dezelfde map.</p>
+</div>
+<hr style="margin:28px 0">
+<div id="guide-de">
+<h2>Benutzerhandbuch — CC User Web</h2>
+<p>CC User Web bringt das Programm CC User von VE7CC in den Browser und ergänzt die Steuerung des Transceivers: ein Klick auf eine Frequenz stellt den TRX auf diese Frequenz <b>und in die richtige Betriebsart</b>.</p>
+<p class="guidewarn"><b>Browser: Google Chrome oder Microsoft Edge verwenden</b> (Opera und Brave gehen auch). <b>Nicht Firefox, nicht Safari</b>: sie haben kein Web Serial und können den Transceiver daher nicht steuern — der Rest der Seite funktioniert, aber ein Klick auf eine Frequenz kann den TRX nicht abstimmen.</p>
+<p>Das vollständige Handbuch des ursprünglichen Programms CC User, geschrieben von Gary ZL2iFB, öffnen Sie über <b>Help &gt; CC User Manual (ZL2iFB, PDF)</b>
+(<a href="https://www.g4ifb.com/CC_User_Manual.pdf" target="_blank" rel="noopener">www.g4ifb.com/CC_User_Manual.pdf</a>, immer die neueste Version, auf Englisch).
+Die Kapitel über DX-Spots, Cluster-Filter und Node-Einstellungen gelten auch hier; die über die Installation unter Windows, Ports und Logprogramme nicht.</p>
+
+<h3>1. Erster Start</h3>
+<ol>
+  <li><b>Config &gt; User Info</b>: Ihr Rufzeichen, Name, QTH, Locator und wenn möglich Breiten- / Längengrad (für die Spalten Deg / km und Sonnenauf- / -untergang).</li>
+  <li><b>Config &gt; Node Connections</b>: ein Login-Rufzeichen pro Node, mit einer anderen SSID (z. B. ON6DP-7, ON6DP-8…) — und einer anderen als der von CC User, wenn es gleichzeitig läuft, sonst trennt der Node eine Verbindung nach der anderen. Haken Sie «Auto» bei den Nodes an, die sich beim Öffnen der Seite verbinden sollen. <b>Select Telnet Cluster</b> zeigt die DX-Cluster, die Sie mit einem Klick hinzufügen können.</li>
+  <li><b>Config &gt; Transceiver</b>: wählen Sie Ihren TRX (FTDX101MP…), klicken Sie dann oben rechts auf <b>Connect TRX</b> und wählen Sie den <b>Enhanced COM Port</b>.</li>
+  <li>Node-Knöpfe oben: <b>rot</b> = getrennt, <b>gelb</b> = Anmeldung läuft, <b>grün</b> = verbunden, <b>blau</b> = Haupt-Node (erhält die Befehle, Ask / Tell, Talk, Ann, Spot). Klick: verbinden / zum Haupt-Node machen; <b>Strg+Klick</b>: trennen; <b>Rechtsklick</b>: Node Connections.</li>
+</ol>
+
+<h3>2. Die DX-Liste</h3>
+<ul>
+  <li><b>Klick auf die Frequenz</b>: der TRX geht auf die Frequenz und schaltet in die Betriebsart des Spots (FT8 / FT4 / PSK → DATA-U, RTTY → RTTY-L, CW → CW, Telefonie → LSB unter 10 MHz, USB darüber). Die Betriebsart kommt aus dem Kommentar des Spots, sonst aus dem Bandplan der IARU Region 1.</li>
+  <li>Läuft <b>CC User Web Link</b> auf dem PC (Kapitel 7), füllt derselbe Klick auch das Logprogramm (Swisslog…) mit Rufzeichen, Frequenz, Betriebsart und Locator.</li>
+  <li><b>Strg+Klick</b>: dasselbe auf dem anderen Empfänger (SUB / VFO-B des FTDX101). <b>Rechtsklick</b> auf die Frequenz: Betriebsart selbst wählen.</li>
+  <li>Spalte <b>Mode</b> (FT8, FT4, CW, SSB, RTTY, PSK…): Klick auf eine Betriebsart zeigt nur diese, erneuter Klick zeigt alle, Strg+Klick kombiniert mehrere.</li>
+  <li><b>Klick</b> auf eine Zeile: wählt sie aus (Sonnenauf- / -untergang beim DX oben, Knopf Log, Talk). <b>Doppelklick</b> auf das Rufzeichen: Seite auf QRZ.com (oder andere, Config &gt; Dx Call Lookup).</li>
+  <li><b>Sortieren</b>: Klick auf einen Spaltentitel; erneuter Klick für umgekehrte Reihenfolge, ein dritter für die Reihenfolge des Eingangs. <b>Umschalt+Klick</b> auf einen anderen Titel fügt eine zweite Sortierung hinzu.</li>
+  <li><b>Spaltenbreite</b>: den rechten Rand eines Spaltentitels ziehen; Doppelklick auf diesen Rand ergibt die Standardbreite. Help &gt; Find/Reset Forms setzt alle Breiten zurück.</li>
+  <li><b>Spaltenfilter</b> (die Felder unter den Titeln, der graue Text zeigt den möglichen Bereich): Freq <code>7000-7300</code>, CQ <code>14-16</code>, St <code>MA,NY</code>, DxQTH <code>-K,-DL</code> zum Ausschließen, Kommentar <code>FT8</code>. ✕ löscht sie.</li>
+  <li>Zeichen vor dem Rufzeichen: <b>+</b> LoTW, <b>-</b> eQSL, <b>=</b> beide. Hintergrundfarbe: rot = neues Land, orange = neues Band, gelb = neue Betriebsart, grün = beobachtetes Rufzeichen (Registerkarte Alarms).</li>
+  <li>Rechte Leiste: Felder <b>DX</b> und <b>Skimmer</b>, <b>Lock</b> (friert die Liste ein), Bänder (Klick = nur dieses Band, Strg+Klick = Band hinzufügen, ALL = alle Bänder) mit den angezeigten / empfangenen Spots, <b>Alarm</b> (schaltet den Ton aus), WWV-Werte, und ein Feld zur Prüfung, ob ein Rufzeichen <b>LoTW / eQSL</b> nutzt.</li>
+  <li><b>Schriftgröße</b>: A− / A+ unten links; ist das Fenster zu schmal, wird die Schrift automatisch kleiner (Config &gt; Colors / Fonts).</li>
+</ul>
+
+<h3>3. Die Registerkarten</h3>
+<ul>
+  <li><b>Settings</b>: Ihre Einstellungen <i>auf dem Node</i> (DX Spots, BoB, State, CQ, Grid, ITU, WWV, WCY, Announce, Wx, Talk, Bell, Logins, Self, Skimmer, Own, 2 dig, angenommene Betriebsarten) und User Information. <b>Ask Cluster</b> liest den Node aus, <b>Tell Cluster</b> sendet die Änderungen und prüft, ob der Node sie übernommen hat. Display Options legt fest, was im blauen Fenster oben erscheint.</li>
+  <li><b>Country / State</b>: Filter des Nodes nach Land oder Bundesstaat (Spotter, DX, Announce, Weather), Pass oder Reject. <b>Set</b> wendet den Filter in der Seite an, <b>Tell Cluster</b> sendet ihn an den Node.</li>
+  <li><b>Bands</b>: der Band- / Betriebsart-Filter des Nodes (Reject oder Pass), und Missed Spots (letzte Spots, die beim Verbinden abgefragt werden).</li>
+  <li><b>Users</b>: Talk, Sysop, Skimmers, All Users, Nodes, Locals +, Locals. Klick auf ein Rufzeichen: sein Stationsblatt unter der Liste (X schließt es). <b>Talk</b> öffnet das Gesprächsfeld: <b>Alt+Klick</b> auf Rufzeichen fügt sie hinzu, Nachricht eingeben, Enter; Clear Calls / Clear Talk. Rechts: Local Logins (Node, Clear, &gt;Time).</li>
+  <li><b>WWV</b>: Verlauf von WWV / WCY (rot bei K ≥ 4). <b>Login</b>: Begrüßungstext jedes Nodes. <b>Ann</b>: Ankündigungen und «BoB»-Spots. <b>Mail</b>: die DX-Bulletins des Nodes. <b>Talk</b>: alle Talk-Nachrichten.</li>
+  <li><b>Alarms</b>: Import Ihres ADIF-Logs (Swisslog) für neue Länder / Bänder / Betriebsarten, Frequenzbereiche, zu beobachtende Rufzeichen oder Bundesstaaten, Ton und Benachrichtigung.</li>
+  <li><b>Log</b>: einfaches Logbuch, gefüllt aus dem gewählten Spot und dem TRX; ADIF-Export zum Einlesen in Swisslog.</li>
+  <li><b>LogLink</b>: Verbindung mit Ihrem Logprogramm (Kapitel 7).</li>
+  <li><b>Config</b>: Einstellungen der Seite (siehe Menü Configuration).</li>
+</ul>
+
+<h3>4. Menüs</h3>
+<ul>
+  <li><b>Configuration</b>: User Info, Node Connections, Colors / Fonts, Alarm Setup, Bands, Dx Call Lookup, Dx Display Format (Spalten), Dx Spot Log File, Reject Ann or Dx Spots, Web Setup, Transceiver, Ports / Logging Program.</li>
+  <li><b>Set</b>: Check For Updates, Sonnenauf- / -untergang, Logins auf den Nodes, LoTW / eQSL, Reject All Except LoTW + eQSL, Get DX Spots, automatisches Öffnen von Alarmen und Talks, Auto Show/Filters/Settings, Auto Start, Auto Get Missed Spots, Skimmer-Dubletten, Debug.</li>
+  <li><b>Reflector</b>: die Hilfegruppe von CC User (groups.io).</li>
+  <li><b>Help</b>: About, dieses Handbuch, das CC User Manual (ZL2iFB), Find/Reset Forms, Program Revisions, Update.</li>
+</ul>
+
+<h3>5. Transceiver (FTDX101MP)</h3>
+<ul>
+  <li>USB-Kabel, Yaesu-Treiber «Virtual COM Port». Wählen Sie in Chrome den <b>Enhanced COM Port</b>; der Standard COM Port ist für die PTT.</li>
+  <li>Menü des TRX: beliebige CAT RATE (die Seite findet sie selbst), CAT RTS auf ON, und «Signal RTS: on» in Config.</li>
+  <li>Eine serielle Schnittstelle kann nur von einem Programm benutzt werden: schließen Sie WSJT-X oder Swisslog, wenn sie diese Schnittstelle verwenden.</li>
+</ul>
+
+<h3>6. Updates und Listen</h3>
+<p><b>Help &gt; Update</b>: <b>Check</b> vergleicht Ihre Version mit der zuletzt veröffentlichten; <b>Update</b> lässt den Server sie installieren, danach lädt die Seite von selbst neu. Ihre Einstellungen, Ihr Logbuch und die gespeicherten Spots bleiben unberührt (sie liegen im Browser).</p>
+<p><b>Listen</b>: der Server lädt jede Nacht cty.dat (Länder) und die Listen der LoTW- und eQSL-Nutzer herunter, und jede Woche die Liste der DX-Cluster (dxcluster.info) — Sie müssen nichts tun.
+Ist eine Liste älter als 3 Tage, wird ihr Zähler in Settings &gt; Updater rot, das Menü Help wird rot (<b>Help (lists)</b>) und Help &gt; Update nennt den Befehl, der auf dem VPS auszuführen ist.
+Hat sich die Adresse eines <i>Ihrer</i> Nodes in der neuen Liste geändert, zeigt Config &gt; Node Connections das mit <b>Apply</b> / <b>Ignore</b>.</p>
+
+<h3>7. Logprogramm (Swisslog, Log4OM, HRD…)</h3>
+<p><b>Alles steht in der Registerkarte LogLink</b>: der Live-Status (grün = es funktioniert), die 4 Schritte, die Einstellungen und ein Testknopf.
+Der angeklickte Spot wird auf zwei Wegen gleichzeitig weitergegeben: per <b>WSJT-X UDP</b> (Swisslog, Log4OM, GridTracker füllen ihre QSO-Eingabe selbst) und über einen <b>lokalen DX-Cluster</b> auf 127.0.0.1 Port 7310 (HRD, Logger32, DXLab SpotCollector, DX4WIN, N1MM+, OpsLog… zeigen den Spot oben in ihrem Cluster-Fenster — ein Klick dort füllt ihre QSO-Eingabe).
+World Radio League, QRZ Logbook und Ham2K können nicht live gefüllt werden: nutzen Sie den ADIF-Export der Registerkarte Log.</p>
+<p>Ein Klick auf die Frequenz eines Spots kann auch die QSO-Eingabe Ihres Logprogramms mit <b>Rufzeichen, Frequenz, Betriebsart und Locator</b> füllen (die CQ- und ITU-Zonen berechnet das Logprogramm selbst aus dem Rufzeichen).
+Eine Webseite kann nicht selbst mit den Programmen auf Ihrem PC sprechen; deshalb läuft auf dem PC ein kleines Hilfsprogramm, <b>CC User Web Link</b>, das den Spot per UDP im Format von WSJT-X weitergibt, das Swisslog, Log4OM, HRD Logbook, N1MM+, GridTracker… verstehen.</p>
+<ol>
+  <li><b>Python</b> muss auf dem PC installiert sein (python.org, «Add python.exe to PATH» anhaken).</li>
+  <li>Laden Sie in der Registerkarte <b>LogLink</b> die Datei <b>ccuser-link.pyw</b> herunter, doppelklicken Sie darauf und klicken Sie auf <b>Installieren / aktualisieren</b>.
+      Danach läuft es im Hintergrund, <b>ohne Fenster</b>, und startet mit Windows (Autostart-Ordner — keine .bat, keine Änderung der Registry). Ein erneuter Doppelklick auf die Datei bietet <b>Stoppen</b> und <b>Deinstallieren</b>.</li>
+  <li>In Ihrem <b>Logprogramm</b>: siehe Tabelle unten.</li>
+  <li>In dieser Seite, Registerkarte <b>LogLink</b>: «on a frequency click, send the spot…» anhaken und auf <b>Send a test spot</b> klicken — die Leiste oben muss grün sein. Fragt Chrome nach dem Zugriff auf die Apps dieses Geräts, antworten Sie <b>Zulassen</b>.</li>
+  <li>Klicken Sie in der DX-Liste auf die <b>Frequenz</b> eines Spots — <b>nicht auf das Rufzeichen</b> (ein Klick auf das Rufzeichen wählt nur die Zeile aus, ein Doppelklick öffnet QRZ.com): die QSO-Eingabe des Logprogramms wird gefüllt; speichern Sie das QSO dort wie gewohnt.</li>
+</ol>
+<table class="list guidetab"><thead><tr><th>Logprogramm</th><th>Weg</th><th>Was dort einzustellen ist</th></tr></thead><tbody>
+<tr><td><b>Swisslog</b></td><td>WSJT-X UDP</td><td><i>Options | Digital Modes-Interface &gt; WSJT-X / JTDX / MSHV / JS8Call UDP Settings</i>: übernehmen Sie <b>IP-Adresse</b> und <b>Port</b> der Zeile <b>Main</b> in «WSJT-X UDP to» von LogLink — nicht den Port der Spalte <b>Redirection</b>. Der UDP-Knopf von Swisslog muss grün sein. Swisslog füllt Rufzeichen, Betriebsart und Locator selbst.</td></tr>
+<tr><td><b>Log4OM 2</b></td><td>WSJT-X UDP</td><td><i>Settings &gt; Program Configuration &gt; Connections</i>: eine <b>UDP inbound</b>-Verbindung vom Typ <b>JT_MESSAGE</b> hinzufügen, mit demselben Port wie in LogLink.</td></tr>
+<tr><td><b>GridTracker</b></td><td>WSJT-X UDP</td><td>Hört standardmäßig auf Port 2237; kann an ein anderes Programm weiterleiten.</td></tr>
+<tr><td><b>HRD Logbook, Logger32, DX4WIN, N1MM+, OpsLog</b></td><td>lokaler DX-Cluster</td><td>Im DX-Cluster- / Telnet-Fenster des Programms einen Cluster hinzufügen: <b>127.0.0.1</b>, Port <b>7310</b> («Local DX cluster» in LogLink), Ihr Rufzeichen als Login. Der angeklickte Spot erscheint oben im Cluster-Fenster: dort anklicken, um die QSO-Eingabe zu füllen.</td></tr>
+<tr><td><b>DXLab Suite</b></td><td>lokaler DX-Cluster</td><td><i>SpotCollector &gt; Configuration &gt; Spot Sources</i>, eine freie Zeile im Rahmen <b>Telnet DXClusters</b>: Host 127.0.0.1, Port 7310, Ihr Rufzeichen als Benutzername.</td></tr>
+<tr><td><b>World Radio League, QRZ Logbook, Ham2K PoLo</b></td><td>keiner</td><td>Sie können nicht live gefüllt werden: nutzen Sie den ADIF-Export der Registerkarte <b>Log</b> und lesen Sie die Datei ein.</td></tr>
+</tbody></table>
+<p>Gut zu wissen: das Logprogramm liest die Frequenz meist über seine eigene CAT-Verbindung vom TRX, aber eine COM-Schnittstelle kann nur von einem Programm geöffnet werden — hält diese Seite die Schnittstelle des TRX, kann das Logprogramm sie nicht gleichzeitig öffnen.
+Das Kästchen «also copy the callsign to the clipboard» funktioniert mit jedem Programm (Strg+V). Das Protokoll des Hilfsprogramms liegt in <code>%LOCALAPPDATA%\CCUserLink\ccuser-link.log</code>; seine Einstellungen (UDP-Adresse und -Port des Logprogramms, mehrere Ziele möglich) in <code>ccuser-link.ini</code> im selben Ordner.</p>
+</div>
+
 </div>
 </div></section>
 
@@ -1001,7 +1184,7 @@ function utcHHMM(d) { d = d || new Date(); return String(d.getUTCHours()).padSta
 function listParse(s) { return String(s || '').toUpperCase().split(/[\s,;]+/).map(x => x.trim()).filter(Boolean); }
 
 /* ======================= Réglages ======================= */
-const VERSION = '3.11';
+const VERSION = '3.12';
 const DEFAULTS = {
   mycall: 'ON6DP', loc: 'JO20', nodeCalls: { 'OP0P': 'ON6DP-7', 'VE7CC-1': 'ON6DP-8', 'ON0DXC': 'ON6DP-9' }, autoNodes: [], cmdNode: 'OP0P',
   rig: 'FTDX101MP', baud: 'auto', civ: '', rts: true, autoCat: false,
@@ -3376,6 +3559,7 @@ for (const b of document.querySelectorAll('.mbtn')) b.addEventListener('click', 
 document.addEventListener('click', ev => { if (!ev.target.closest('.menu')) closeMenus(); });
 const VERSION_DATE = '15 November 2026';
 const REVISIONS = [
+  ['3.12', '08-12-2026', 'User guide also in Dutch (Nederlands) and German (Deutsch). PC instructions of CC User Web Link in English, French, Dutch and German; its install window speaks the language of Windows (CC User Web Link 1.6).'],
   ['3.11', '16-11-2026', 'Warning banner in Firefox / Safari (no Web Serial: use Chrome or Edge to control the TRX); the same note at the top of the user guide. Update check through the GitHub API.'],
   ['3.10', '16-11-2026', 'Help > Update: shows the time of the check and «You have the latest version». Published on github.com/on6dp/Web-CCuser: updates are installed from the page.'],
   ['3.9', '15-11-2026', 'Mode column (FT8, FT4, CW, SSB, RTTY, PSK…): click a mode to show only that mode, Ctrl+click to combine, click again for all modes. Narrower columns: the comment column gets the remaining width. No more orange / blue frame on spots at the VFO frequency. Checked against the CC User Manual (ZL2iFB): node buttons red / yellow / green / blue (primary), click = make primary, Ctrl+click = disconnect, right-click = Node Connections; Settings: Own and 2 dig; Country / State: Weather filter; Users: click = SH/STATION, Alt+click = Talk; LoTW / eQSL callsign check under WWV; Reflector menu. Help menu: link to the CC User Manual by ZL2iFB. 3 nodes added from the CC User dxclusters.dat (748 in all). About: link to www.cccluster.info/about. DX cluster node list refreshed every week by the server from dxcluster.info; your nodes whose address changed are shown in Config > Node Connections (Apply / Ignore). New LogLink tab (Swisslog, Log4OM, GridTracker by WSJT-X UDP; HRD, Logger32, DXLab, DX4WIN, N1MM+, OpsLog through a local DX cluster; WRL, QRZ Logbook, Ham2K by ADIF export): live status of CC User Web Link, step-by-step set-up, logging program choice and target set from the page, test spot. User guide in English then French. Text gets smaller automatically when the window is too narrow (Config > Colors / Fonts). Users tab: click a callsign = its station sheet (SH/STATION) under the list, X to close. Talk panel like CC User (Alt+click callsigns to add recipients, Clear Calls, Clear Talk) and Sysop view (Telnet Users, Nodes, logins per callsign). Alert when a LoTW / eQSL / cty.dat list is more than 3 days old (red in Settings > Updater, Help menu in red, details in Help > Update). WEB button hidden by default (Config > Node Connections to show it). Logging program link (CC User Web Link 1.5: one ccuser-link.pyw file, double-click > Install; no .bat): a frequency click sends call, frequency, mode, locator, CQ and ITU to Swisslog & co through CC User Web Link (small program on the PC, UDP WSJT-X format). Separate Date column (15 Nov), then Country & Comments. Filter boxes show the possible range: Freq follows the selected band, CQ 1-40, ITU 1-75. Sun / clock titles centred above their values. Every column width can be adjusted: drag the right edge of its title (double-click: default width).'],

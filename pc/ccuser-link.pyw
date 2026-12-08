@@ -18,7 +18,7 @@ Autres    :  python3 ccuser-link.pyw   (Ctrl+C pour arrêter)
 import configparser, json, os, re, socket, struct, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "1.5"
+VERSION = "1.6"
 HERE = os.path.dirname(os.path.abspath(__file__))
 INI = os.path.join(HERE, "ccuser-link.ini")
 
@@ -367,6 +367,51 @@ LAUNCHER_CODE = ("# Lance CC User Web Link au démarrage de Windows (voir %LOCAL
                  "import os, runpy\n"
                  "runpy.run_path(os.path.join(os.environ['LOCALAPPDATA'], 'CCUserLink', 'ccuser-link.pyw'), run_name='__main__')\n")
 
+# Textes de la petite fenêtre, dans la langue de Windows (fr, nl, de, sinon en)
+TXT = {
+    "en": {"intro": "CC User Web Link passes the spot clicked in CC User Web on to your logging program.",
+           "inst": "Status: installed, ", "notinst": "Status: not installed yet, ", "run": "running (version %s).", "stopped": "stopped.",
+           "b_install": "Install / update", "b_stop": "Stop", "b_uninstall": "Uninstall", "b_close": "Close",
+           "ok_install": "CC User Web Link %s is installed and runs in the background.\n\nIt will start by itself at each Windows log-on.\nYou can close this message and go back to the LogLink tab of the page.",
+           "slow": "Installed, but it does not answer yet.\nSee the log: %s",
+           "ok_uninstall": "CC User Web Link is stopped and will no longer start with Windows.",
+           "ok_stop": "CC User Web Link is stopped (it will start again at the next Windows log-on).", "not_running": "It was not running."},
+    "fr": {"intro": "CC User Web Link passe le spot cliqué dans CC User Web à votre logiciel de log.",
+           "inst": "État : installé, ", "notinst": "État : pas encore installé, ", "run": "en marche (version %s).", "stopped": "arrêté.",
+           "b_install": "Installer / mettre à jour", "b_stop": "Arrêter", "b_uninstall": "Désinstaller", "b_close": "Fermer",
+           "ok_install": "CC User Web Link %s est installé et tourne en arrière-plan.\n\nIl démarrera tout seul à chaque ouverture de session Windows.\nVous pouvez fermer ce message et revenir à l'onglet LogLink de la page.",
+           "slow": "Installé, mais il ne répond pas encore.\nVoir le journal : %s",
+           "ok_uninstall": "CC User Web Link est arrêté et ne démarrera plus avec Windows.",
+           "ok_stop": "CC User Web Link est arrêté (il redémarrera à la prochaine session Windows).", "not_running": "Il ne tournait pas."},
+    "nl": {"intro": "CC User Web Link geeft de in CC User Web aangeklikte spot door aan uw logprogramma.",
+           "inst": "Status: geïnstalleerd, ", "notinst": "Status: nog niet geïnstalleerd, ", "run": "actief (versie %s).", "stopped": "gestopt.",
+           "b_install": "Installeren / bijwerken", "b_stop": "Stoppen", "b_uninstall": "Verwijderen", "b_close": "Sluiten",
+           "ok_install": "CC User Web Link %s is geïnstalleerd en draait op de achtergrond.\n\nHet start vanzelf bij elke aanmelding in Windows.\nU kunt dit bericht sluiten en terugkeren naar het tabblad LogLink van de pagina.",
+           "slow": "Geïnstalleerd, maar het antwoordt nog niet.\nZie het logbestand: %s",
+           "ok_uninstall": "CC User Web Link is gestopt en start niet meer met Windows.",
+           "ok_stop": "CC User Web Link is gestopt (het start opnieuw bij de volgende aanmelding in Windows).", "not_running": "Het draaide niet."},
+    "de": {"intro": "CC User Web Link gibt den in CC User Web angeklickten Spot an Ihr Logprogramm weiter.",
+           "inst": "Status: installiert, ", "notinst": "Status: noch nicht installiert, ", "run": "läuft (Version %s).", "stopped": "gestoppt.",
+           "b_install": "Installieren / aktualisieren", "b_stop": "Stoppen", "b_uninstall": "Deinstallieren", "b_close": "Schließen",
+           "ok_install": "CC User Web Link %s ist installiert und läuft im Hintergrund.\n\nEs startet bei jeder Windows-Anmeldung von selbst.\nSie können diese Meldung schließen und zur Registerkarte LogLink der Seite zurückkehren.",
+           "slow": "Installiert, antwortet aber noch nicht.\nSiehe Protokoll: %s",
+           "ok_uninstall": "CC User Web Link ist gestoppt und startet nicht mehr mit Windows.",
+           "ok_stop": "CC User Web Link ist gestoppt (es startet bei der nächsten Windows-Anmeldung wieder).", "not_running": "Es lief nicht."},
+}
+
+def lang():
+    try:
+        import ctypes
+        primary = ctypes.windll.kernel32.GetUserDefaultUILanguage() & 0x3FF
+        return {0x0C: "fr", 0x13: "nl", 0x07: "de"}.get(primary, "en")
+    except Exception:
+        import locale
+        l = (locale.getlocale()[0] or "en")[:2].lower()
+        return l if l in TXT else "en"
+
+def T(key):
+    return TXT.get(lang(), TXT["en"])[key]
+
 def http(path, method="GET", timeout=2):
     import urllib.request
     try:
@@ -426,8 +471,8 @@ def do_install():
         time.sleep(0.2)
         p = http("/ping", timeout=0.5)
         if p:
-            return "CC User Web Link %s est installé et tourne en arrière-plan.\n\nIl démarrera tout seul à chaque ouverture de session Windows.\nVous pouvez fermer ce message et revenir à l'onglet LogLink de la page." % p.get("version", "")
-    return "Installé, mais il ne répond pas encore.\nVoir le journal : %s" % os.path.join(APP_DIR, "ccuser-link.log")
+            return T("ok_install") % p.get("version", "")
+    return T("slow") % os.path.join(APP_DIR, "ccuser-link.log")
 
 def do_uninstall():
     import shutil
@@ -436,7 +481,7 @@ def do_uninstall():
     try: os.remove(LAUNCHER)
     except OSError: pass
     shutil.rmtree(APP_DIR, ignore_errors=True)
-    return "CC User Web Link est arrêté et ne démarrera plus avec Windows."
+    return T("ok_uninstall")
 
 def windows_dialog():
     """Double-clic sur le fichier téléchargé : petite fenêtre Installer / Arrêter / Désinstaller."""
@@ -445,8 +490,8 @@ def windows_dialog():
     root = tk.Tk(); root.title("CC User Web Link %s" % VERSION); root.resizable(False, False)
     running = http("/ping", timeout=0.5)
     installed = os.path.exists(LAUNCHER)
-    msg = "CC User Web Link passe le spot cliqué dans CC User Web à votre logiciel de log.\n\n"
-    msg += ("État : installé, " if installed else "État : pas encore installé, ") + ("en marche (version %s)." % running.get("version") if running else "arrêté.")
+    msg = T("intro") + "\n\n"
+    msg += (T("inst") if installed else T("notinst")) + (T("run") % running.get("version") if running else T("stopped"))
     tk.Label(root, text=msg, justify="left", wraplength=420, font=("Segoe UI", 10, "bold"), padx=16, pady=12).pack()
     bar = tk.Frame(root, padx=12, pady=10); bar.pack()
     def run(fn):
@@ -454,11 +499,11 @@ def windows_dialog():
         res = fn(); root.config(cursor="")
         messagebox.showinfo("CC User Web Link", res); root.destroy()
     def stop():
-        run(lambda: "CC User Web Link est arrêté (il redémarrera à la prochaine session Windows)." if stop_running() else "Il ne tournait pas.")
-    tk.Button(bar, text="Installer / mettre à jour", width=22, command=lambda: run(do_install), font=("Segoe UI", 10, "bold")).grid(row=0, column=0, padx=4)
-    tk.Button(bar, text="Arrêter", width=10, command=stop).grid(row=0, column=1, padx=4)
-    tk.Button(bar, text="Désinstaller", width=12, command=lambda: run(do_uninstall)).grid(row=0, column=2, padx=4)
-    tk.Button(bar, text="Fermer", width=8, command=root.destroy).grid(row=0, column=3, padx=4)
+        run(lambda: T("ok_stop") if stop_running() else T("not_running"))
+    tk.Button(bar, text=T("b_install"), width=24, command=lambda: run(do_install), font=("Segoe UI", 10, "bold")).grid(row=0, column=0, padx=4)
+    tk.Button(bar, text=T("b_stop"), width=10, command=stop).grid(row=0, column=1, padx=4)
+    tk.Button(bar, text=T("b_uninstall"), width=14, command=lambda: run(do_uninstall)).grid(row=0, column=2, padx=4)
+    tk.Button(bar, text=T("b_close"), width=10, command=root.destroy).grid(row=0, column=3, padx=4)
     root.mainloop()
 
 def main():

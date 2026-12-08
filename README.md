@@ -22,5 +22,6 @@ A web version of VE7CC's **CC User** DX-cluster client, by ON6DP — with transc
 
 Installation (in French): see [LISEZMOI.md](LISEZMOI.md). Once installed, new versions are installed from the page: **Help > Update**.
 
-User guide: in the page, **Help > Version 3 Help** (English, then French).
+User guide: in the page, **Help > Version 3 Help** — English, Français, Nederlands, Deutsch.
+PC helper (CC User Web Link) instructions: `pc/README-PC.txt` (EN), `pc/LISEZMOI-PC.txt` (FR), `pc/LEESMIJ-PC.txt` (NL), `pc/LIESMICH-PC.txt` (DE).
 The complete manual of the original CC User program, by Gary ZL2iFB: https://www.g4ifb.com/CC_User_Manual.pdf
