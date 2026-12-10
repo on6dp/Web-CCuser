@@ -29,6 +29,10 @@ button { cursor: pointer; }
 
 /* console */
 #console { margin: 4px 6px 0; height: 7.2em; overflow-y: auto; background: var(--cyan); border: 1px solid #7aa; padding: 2px 4px; font: calc(var(--fs) * 0.62) Consolas, monospace; white-space: pre; }
+#console.hid { display: none; }
+#consplit { height: 8px; margin: 1px 6px 0; cursor: row-resize; border-radius: 4px; display: flex; align-items: center; justify-content: center; touch-action: none; }
+#consplit::before { content: ''; width: 60px; height: 3px; border-radius: 2px; background: #9bb; }
+#consplit:hover, #consplit.drag { background: rgba(0, 90, 220, .25); }
 #cmdline { display: flex; gap: 4px; margin: 2px 6px; }
 #cmd { flex: 1; font: calc(var(--fs) * 0.65) Consolas, monospace; }
 
@@ -318,6 +322,7 @@ table.spots thead tr.frow button { padding: 0 6px; font-size: calc(var(--fs) * 0
 </div>
 
 <div id="console"></div>
+<div id="consplit" title="Drag up or down to change the height of the blue window. Double-click: hide / show."></div>
 <form id="cmdline" autocomplete="off">
   <select id="cmdnode" title="Node receiving commands, Ask/Tell Cluster, Talk, Ann, Spot"></select>
   <input id="cmd" placeholder="Command to the cluster (e.g. sh/dx/50, sh/wcy) then Enter">
@@ -380,6 +385,8 @@ table.spots thead tr.frow button { padding: 0 6px; font-size: calc(var(--fs) * 0
     <fieldset><legend>Display Options</legend>
       <div id="set_disp"></div>
       <p class="note" style="max-width:12em">Lines shown in the top blue window.</p>
+      <label class="chk">Height <select id="set_conh"></select></label>
+      <p class="note" style="max-width:12em">Or drag the bar under the blue window. Double-click the bar: hide / show.</p>
     </fieldset>
     <fieldset><legend>Updater</legend>
       <div class="grid2" id="set_upd"></div>
@@ -800,7 +807,7 @@ Its chapters on DX spots, cluster filters and node settings apply here too; the 
 
 <h3>3. The tabs</h3>
 <ul>
-  <li><b>Settings</b>: your settings <i>on the node</i> (DX Spots, BoB, State, CQ, Grid, ITU, WWV, WCY, Announce, Wx, Talk, Bell, Logins, Self, Skimmer, Own, 2 dig, accepted modes) and User Information. <b>Ask Cluster</b> reads the node, <b>Tell Cluster</b> sends the changes and checks the node accepted them. Display Options sets what is shown in the top blue window.</li>
+  <li><b>Settings</b>: your settings <i>on the node</i> (DX Spots, BoB, State, CQ, Grid, ITU, WWV, WCY, Announce, Wx, Talk, Bell, Logins, Self, Skimmer, Own, 2 dig, accepted modes) and User Information. <b>Ask Cluster</b> reads the node, <b>Tell Cluster</b> sends the changes and checks the node accepted them. Display Options sets what is shown in the top blue window and its height (Hidden, 2 to 30 lines). You can also drag the thin bar just under the blue window up or down; double-click it to hide or show the window.</li>
   <li><b>Country / State</b>: node filters by country or state (Spotter, DX, Announce, Weather), Pass or Reject. <b>Set</b> applies the filter in the page, <b>Tell Cluster</b> sends it to the node.</li>
   <li><b>Bands</b>: the node's band / mode filter (Reject or Pass), and Missed Spots (latest spots requested on connection).</li>
   <li><b>Users</b>: Talk, Sysop, Skimmers, All Users, Nodes, Locals +, Locals. Click a callsign: its station sheet below the list (X closes it). <b>Talk</b> opens the talk panel: <b>Alt+click</b> callsigns to add them, type the message, Enter; Clear Calls / Clear Talk. On the right, Local Logins (Node, Clear, &gt;Time).</li>
@@ -891,7 +898,7 @@ Ses chapitres sur les spots, les filtres du cluster et les réglages du nœud va
 
 <h3>3. Les onglets</h3>
 <ul>
-  <li><b>Settings</b> : vos réglages <i>sur le nœud</i> (DX Spots, BoB, State, CQ, Grid, ITU, WWV, WCY, Announce, Wx, Talk, Bell, Logins, Self, Skimmer, Own, 2 dig, modes acceptés) et vos informations (User Information). <b>Ask Cluster</b> lit le nœud, <b>Tell Cluster</b> envoie les changements et vérifie que le nœud les a pris. Display Options règle ce qui s'affiche dans la zone bleue du haut.</li>
+  <li><b>Settings</b> : vos réglages <i>sur le nœud</i> (DX Spots, BoB, State, CQ, Grid, ITU, WWV, WCY, Announce, Wx, Talk, Bell, Logins, Self, Skimmer, Own, 2 dig, modes acceptés) et vos informations (User Information). <b>Ask Cluster</b> lit le nœud, <b>Tell Cluster</b> envoie les changements et vérifie que le nœud les a pris. Display Options règle ce qui s'affiche dans la zone bleue du haut et sa hauteur (masquée, 2 à 30 lignes). Vous pouvez aussi tirer vers le haut ou le bas la fine barre juste sous la zone bleue ; un double-clic dessus masque ou réaffiche la zone.</li>
   <li><b>Country / State</b> : filtres du nœud par pays ou par état (Spotter, DX, Announce, Weather), Pass ou Reject. <b>Set</b> applique le filtre dans la page, <b>Tell Cluster</b> l'envoie au nœud.</li>
   <li><b>Bands</b> : filtre bandes / modes du nœud (Reject ou Pass), et Missed Spots (derniers spots demandés à la connexion).</li>
   <li><b>Users</b> : Talk, Sysop, Skimmers, All Users, Nodes, Locals +, Locals. Clic sur un indicatif : sa fiche sous la liste (X pour la fermer). <b>Talk</b> ouvre le panneau de conversation : <b>Alt+clic</b> sur les indicatifs pour les ajouter, tapez le message, Entrée ; Clear Calls / Clear Talk. À droite, Local Logins (Node, Clear, &gt;Time).</li>
@@ -982,7 +989,7 @@ De hoofdstukken over DX-spots, clusterfilters en node-instellingen gelden ook hi
 
 <h3>3. De tabbladen</h3>
 <ul>
-  <li><b>Settings</b>: uw instellingen <i>op de node</i> (DX Spots, BoB, State, CQ, Grid, ITU, WWV, WCY, Announce, Wx, Talk, Bell, Logins, Self, Skimmer, Own, 2 dig, aanvaarde modes) en User Information. <b>Ask Cluster</b> leest de node uit, <b>Tell Cluster</b> stuurt de wijzigingen en controleert of de node ze aanvaard heeft. Display Options bepaalt wat er in het blauwe venster bovenaan verschijnt.</li>
+  <li><b>Settings</b>: uw instellingen <i>op de node</i> (DX Spots, BoB, State, CQ, Grid, ITU, WWV, WCY, Announce, Wx, Talk, Bell, Logins, Self, Skimmer, Own, 2 dig, aanvaarde modes) en User Information. <b>Ask Cluster</b> leest de node uit, <b>Tell Cluster</b> stuurt de wijzigingen en controleert of de node ze aanvaard heeft. Display Options bepaalt wat er in het blauwe venster bovenaan verschijnt en hoe hoog het is (verborgen, 2 tot 30 regels). U kunt ook de dunne balk net onder het blauwe venster omhoog of omlaag slepen; dubbelklik erop om het venster te verbergen of te tonen.</li>
   <li><b>Country / State</b>: filters van de node per land of staat (Spotter, DX, Announce, Weather), Pass of Reject. <b>Set</b> past het filter toe in de pagina, <b>Tell Cluster</b> stuurt het naar de node.</li>
   <li><b>Bands</b>: het band- / modefilter van de node (Reject of Pass), en Missed Spots (laatste spots die bij het verbinden worden opgevraagd).</li>
   <li><b>Users</b>: Talk, Sysop, Skimmers, All Users, Nodes, Locals +, Locals. Klik op een roepnaam: de stationsfiche onder de lijst (X sluit ze). <b>Talk</b> opent het gesprekspaneel: <b>Alt+klik</b> op roepnamen om ze toe te voegen, typ het bericht, Enter; Clear Calls / Clear Talk. Rechts: Local Logins (Node, Clear, &gt;Time).</li>
@@ -1073,7 +1080,7 @@ Die Kapitel über DX-Spots, Cluster-Filter und Node-Einstellungen gelten auch hi
 
 <h3>3. Die Registerkarten</h3>
 <ul>
-  <li><b>Settings</b>: Ihre Einstellungen <i>auf dem Node</i> (DX Spots, BoB, State, CQ, Grid, ITU, WWV, WCY, Announce, Wx, Talk, Bell, Logins, Self, Skimmer, Own, 2 dig, angenommene Betriebsarten) und User Information. <b>Ask Cluster</b> liest den Node aus, <b>Tell Cluster</b> sendet die Änderungen und prüft, ob der Node sie übernommen hat. Display Options legt fest, was im blauen Fenster oben erscheint.</li>
+  <li><b>Settings</b>: Ihre Einstellungen <i>auf dem Node</i> (DX Spots, BoB, State, CQ, Grid, ITU, WWV, WCY, Announce, Wx, Talk, Bell, Logins, Self, Skimmer, Own, 2 dig, angenommene Betriebsarten) und User Information. <b>Ask Cluster</b> liest den Node aus, <b>Tell Cluster</b> sendet die Änderungen und prüft, ob der Node sie übernommen hat. Display Options legt fest, was im blauen Fenster oben erscheint und wie hoch es ist (ausgeblendet, 2 bis 30 Zeilen). Sie können auch den schmalen Balken direkt unter dem blauen Fenster nach oben oder unten ziehen; ein Doppelklick darauf blendet das Fenster aus oder ein.</li>
   <li><b>Country / State</b>: Filter des Nodes nach Land oder Bundesstaat (Spotter, DX, Announce, Weather), Pass oder Reject. <b>Set</b> wendet den Filter in der Seite an, <b>Tell Cluster</b> sendet ihn an den Node.</li>
   <li><b>Bands</b>: der Band- / Betriebsart-Filter des Nodes (Reject oder Pass), und Missed Spots (letzte Spots, die beim Verbinden abgefragt werden).</li>
   <li><b>Users</b>: Talk, Sysop, Skimmers, All Users, Nodes, Locals +, Locals. Klick auf ein Rufzeichen: sein Stationsblatt unter der Liste (X schließt es). <b>Talk</b> öffnet das Gesprächsfeld: <b>Alt+Klick</b> auf Rufzeichen fügt sie hinzu, Nachricht eingeben, Enter; Clear Calls / Clear Talk. Rechts: Local Logins (Node, Clear, &gt;Time).</li>
@@ -1184,9 +1191,9 @@ function utcHHMM(d) { d = d || new Date(); return String(d.getUTCHours()).padSta
 function listParse(s) { return String(s || '').toUpperCase().split(/[\s,;]+/).map(x => x.trim()).filter(Boolean); }
 
 /* ======================= Réglages ======================= */
-const VERSION = '3.12';
+const VERSION = '3.13';
 const DEFAULTS = {
-  mycall: 'ON6DP', loc: 'JO20', nodeCalls: { 'OP0P': 'ON6DP-7', 'VE7CC-1': 'ON6DP-8', 'ON0DXC': 'ON6DP-9' }, autoNodes: [], cmdNode: 'OP0P',
+  conLines: 6, mycall: 'ON6DP', loc: 'JO20', nodeCalls: { 'OP0P': 'ON6DP-7', 'VE7CC-1': 'ON6DP-8', 'ON0DXC': 'ON6DP-9' }, autoNodes: [], cmdNode: 'OP0P',
   rig: 'FTDX101MP', baud: 'auto', civ: '', rts: true, autoCat: false,
   vfo: 'A', modesrc: 'comment', rtty: 'RTTY-L', digi: 'DATA-U', fs: 24, max: 1000,
   init: 'set/ve7cc', initSpider: '',
@@ -2333,6 +2340,39 @@ function con(t, kind, node) {
   consoleEl.textContent = conLines.join('\n');
   if (atBottom) consoleEl.scrollTop = consoleEl.scrollHeight;
 }
+/* Hauteur de la fenêtre bleue : barre à tirer + choix dans Settings > Display Options */
+const CON_MAX = 30;
+let conPrev = 6;
+function setConLines(n, save) {
+  n = Math.max(0, Math.min(CON_MAX, Math.round(+n || 0)));
+  if (n > 0) conPrev = n;
+  S.conLines = n;
+  consoleEl.classList.toggle('hid', n === 0);
+  consoleEl.style.height = (n * 1.2) + 'em';
+  consoleEl.scrollTop = consoleEl.scrollHeight;
+  const sel = $('set_conh'); if (sel) sel.value = [0, 2, 4, 6, 10, 15, 20, 30].includes(n) ? n : 'x';
+  if (save) { saveS(); clearTimeout(fitTimer); fitTimer = setTimeout(fitText, 50); }
+}
+(function () {
+  const bar = $('consplit'), sel = $('set_conh');
+  sel.innerHTML = [[0, 'Hidden'], [2, '2 lines'], [4, '4 lines'], [6, '6 lines (default)'], [10, '10 lines'], [15, '15 lines'], [20, '20 lines'], [30, '30 lines']]
+    .map(([v, l]) => '<option value="' + v + '">' + l + '</option>').join('') + '<option value="x" hidden>Custom</option>';
+  sel.addEventListener('change', () => { if (sel.value !== 'x') setConLines(sel.value, true); });
+  let y0 = 0, h0 = 0, lh = 16, moved = false;
+  bar.addEventListener('pointerdown', ev => {
+    ev.preventDefault(); bar.setPointerCapture(ev.pointerId); bar.classList.add('drag'); moved = false;
+    lh = parseFloat(getComputedStyle(consoleEl).fontSize) * 1.2 || 16;
+    y0 = ev.clientY; h0 = (S.conLines || 0) * lh;
+  });
+  bar.addEventListener('pointermove', ev => {
+    if (!bar.classList.contains('drag')) return;
+    if (Math.abs(ev.clientY - y0) > 2) moved = true;
+    if (moved) setConLines((h0 + ev.clientY - y0) / lh, false);
+  });
+  const end = ev => { if (!bar.classList.contains('drag')) return; bar.classList.remove('drag'); try { bar.releasePointerCapture(ev.pointerId); } catch (e) {} if (moved) setConLines(S.conLines, true); };
+  bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+  bar.addEventListener('dblclick', () => setConLines(S.conLines > 0 ? 0 : (conPrev || 6), true));
+})();
 
 /* ======================= Liste des DX clusters (Select Telnet Cluster) ======================= */
 // [indicatif, adresse, port, préfixe pays, lieu, locator, logiciel, RBN, port supposé (23), port accepté par le relais]
@@ -3559,6 +3599,7 @@ for (const b of document.querySelectorAll('.mbtn')) b.addEventListener('click', 
 document.addEventListener('click', ev => { if (!ev.target.closest('.menu')) closeMenus(); });
 const VERSION_DATE = '15 November 2026';
 const REVISIONS = [
+  ['3.13','10-12-2026','The height of the top blue window can be changed: drag the bar just under it, or choose it in Settings > Display Options (Hidden, 2 to 30 lines). Double-click the bar to hide or show the window. The setting is remembered.'],
   ['3.12', '08-12-2026', 'User guide also in Dutch (Nederlands) and German (Deutsch). PC instructions of CC User Web Link in English, French, Dutch and German; its install window speaks the language of Windows (CC User Web Link 1.6).'],
   ['3.11', '16-11-2026', 'Warning banner in Firefox / Safari (no Web Serial: use Chrome or Edge to control the TRX); the same note at the top of the user guide. Update check through the GitHub API.'],
   ['3.10', '16-11-2026', 'Help > Update: shows the time of the check and «You have the latest version». Published on github.com/on6dp/Web-CCuser: updates are installed from the page.'],
@@ -3594,7 +3635,7 @@ $('menu-help').addEventListener('click', ev => {
   }
   if (d.dataset.h === 'reset') {   // remet l'affichage dans son état de départ (réglages, carnet et spots gardés)
     locked = false; $('lockbtn').classList.remove('on'); $('lockbtn').textContent = 'Lock';
-    S.fs = 24; S.disp = 'all'; S.colw = {}; headSig = ''; saveS(); applyS();
+    S.fs = 24; S.disp = 'all'; S.colw = {}; S.conLines = 6; headSig = ''; saveS(); applyS();
     const t = $('talktop'); if (t) t.remove();
     for (const dl of document.querySelectorAll('dialog[open]')) dl.close();
     window.scrollTo(0, 0); consoleEl.scrollTop = consoleEl.scrollHeight;
@@ -3718,6 +3759,7 @@ function fitText() {
 let fitTimer = null;
 window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitText, 120); });
 function applyS() {
+  setConLines(S.conLines == null ? 6 : S.conLines, false);
   fitText();
   applyColors();
   $('showdx').checked = S.showdx; $('showskim').checked = S.showskim;
