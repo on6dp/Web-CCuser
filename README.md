@@ -4,6 +4,8 @@ A web version of VE7CC's **CC User** DX-cluster client, by ON6DP — with transc
 
 *Version web du client DX cluster **CC User** de VE7CC, par ON6DP — avec pilotage du transceiver (Web Serial) et liaison vers le logiciel de log.*
 
+Presentation page: https://cluster.op0p.be/ccuser/about.html (English · Français · Nederlands · Deutsch)
+
 - **One click on a spot frequency** puts the TRX on that frequency and in the right mode (Yaesu, Icom), and can fill the QSO entry of your logging program.
 - All CC User tabs: Settings, Country, State, Bands, Users, DX, WWV, Login, Ann, Wx, Mail, plus Talk, Alarms, Log, LogLink, Config.
 - Several DX cluster nodes at the same time; LoTW / eQSL marks; cty.dat countries; alarms; ADIF export.
@@ -14,6 +16,7 @@ A web version of VE7CC's **CC User** DX-cluster client, by ON6DP — with transc
 |---|---|
 | `index.html`, `version.json` | `/var/www/ccuser/` |
 | `pc/` (CC User Web Link for the PC, help) | `/var/www/ccuser/pc/` |
+| `site/` (presentation pages `about*.html`, `sitemap.xml`, `img/`; built by `tools/build-about.py`) | `/var/www/ccuser/` |
 | `cc-ws-bridge.py`, `ccuser-nodes.py` | `/opt/ccuser/` |
 | `cc-ws-bridge.service`, `ccuser-update.path`, `ccuser-update.service` | `/etc/systemd/system/` |
 | `ccuser-nginx.conf` | `/etc/nginx/snippets/` (included in the site's `server` block) |

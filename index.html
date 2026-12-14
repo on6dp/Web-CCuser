@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CC User Web - ON6DP</title>
+<title>CC User Web — DX cluster client with transceiver control (ON6DP)</title>
+<meta name="description" content="Web version of the CC User DX cluster client (VE7CC): CC Cluster and DXSpider spots, filters, alarms, LoTW / eQSL marks; one click on a frequency tunes your Yaesu or Icom and fills your logging program.">
+<link rel="canonical" href="https://cluster.op0p.be/ccuser/">
+<link rel="alternate" hreflang="en" href="https://cluster.op0p.be/ccuser/about.html" title="About CC User Web">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CC User Web — DX cluster client with transceiver control">
+<meta property="og:description" content="Web version of the CC User DX cluster client (VE7CC), with transceiver control (Web Serial) and a link to your logging program.">
+<meta property="og:url" content="https://cluster.op0p.be/ccuser/">
+<meta property="og:image" content="https://cluster.op0p.be/ccuser/img/og-en.jpg">
 <style>
 :root { --fs: 24px; --cream: #fffbea; --cyan: #b8ffff; }
 * { box-sizing: border-box; }
@@ -1191,7 +1199,7 @@ function utcHHMM(d) { d = d || new Date(); return String(d.getUTCHours()).padSta
 function listParse(s) { return String(s || '').toUpperCase().split(/[\s,;]+/).map(x => x.trim()).filter(Boolean); }
 
 /* ======================= Réglages ======================= */
-const VERSION = '3.13';
+const VERSION = '3.14';
 const DEFAULTS = {
   conLines: 6, mycall: 'ON6DP', loc: 'JO20', nodeCalls: { 'OP0P': 'ON6DP-7', 'VE7CC-1': 'ON6DP-8', 'ON0DXC': 'ON6DP-9' }, autoNodes: [], cmdNode: 'OP0P',
   rig: 'FTDX101MP', baud: 'auto', civ: '', rts: true, autoCat: false,
@@ -3597,8 +3605,9 @@ for (const b of document.querySelectorAll('.mbtn')) b.addEventListener('click', 
   closeMenus(); if (!was && m.querySelector('.mlist')) m.classList.add('open');
 });
 document.addEventListener('click', ev => { if (!ev.target.closest('.menu')) closeMenus(); });
-const VERSION_DATE = '15 November 2026';
+const VERSION_DATE = '14 December 2026';
 const REVISIONS = [
+  ['3.14', '14-12-2026', 'Public presentation page in English, French, Dutch and German (about.html, link in Help > About), sitemap and page description for search engines. The updater also installs the files of the site/ folder.'],
   ['3.13','10-12-2026','The height of the top blue window can be changed: drag the bar just under it, or choose it in Settings > Display Options (Hidden, 2 to 30 lines). Double-click the bar to hide or show the window. The setting is remembered.'],
   ['3.12', '08-12-2026', 'User guide also in Dutch (Nederlands) and German (Deutsch). PC instructions of CC User Web Link in English, French, Dutch and German; its install window speaks the language of Windows (CC User Web Link 1.6).'],
   ['3.11', '16-11-2026', 'Warning banner in Firefox / Safari (no Web Serial: use Chrome or Edge to control the TRX); the same note at the top of the user guide. Update check through the GitHub API.'],
@@ -3630,7 +3639,7 @@ $('menu-help').addEventListener('click', ev => {
   }
   if (d.dataset.h === 'about') {
     $('help_title').textContent = 'About CC User Web';
-    $('help_body').innerHTML = '<p><b>CC User Web</b> — version ' + VERSION + '<br>' + VERSION_DATE + '</p><p>Web page based on the <b>CC User</b> program by Lee Sawkins VE7CC,<br>with transceiver control via Web Serial.</p><p>About CC Cluster and CC User: <a href="https://www.cccluster.info/about" target="_blank" rel="noopener">www.cccluster.info/about</a></p><p>ON6DP — personal use</p>';
+    $('help_body').innerHTML = '<p><b>CC User Web</b> — version ' + VERSION + '<br>' + VERSION_DATE + '</p><p>Web page based on the <b>CC User</b> program by Lee Sawkins VE7CC,<br>with transceiver control via Web Serial.</p><p>About CC Cluster and CC User: <a href="https://www.cccluster.info/about" target="_blank" rel="noopener">www.cccluster.info/about</a></p><p>Presentation page: <a href="about.html" target="_blank" rel="noopener">about.html</a> (English, Français, Nederlands, Deutsch)</p><p>ON6DP — personal use</p>';
     $('helpdlg').showModal(); return;
   }
   if (d.dataset.h === 'reset') {   // remet l'affichage dans son état de départ (réglages, carnet et spots gardés)
@@ -3662,6 +3671,7 @@ function showHelp(k) { const h = HELP[k]; if (!h) return; $('help_title').textCo
 
 /* --- Mise à jour --- */
 const UPDATE_REPO = 'on6dp/Web-CCuser';
+let finishing = false;
 async function checkUpdate(verbose) {
   const el = $('upd_state'); if (!el) return;
   el.textContent = 'Checking…';
@@ -3674,13 +3684,19 @@ async function checkUpdate(verbose) {
     const newer = String(v.version).localeCompare(VERSION, undefined, { numeric: true }) > 0;
     el.innerHTML = 'Installed version: <b>' + VERSION + '</b> — latest version: <b>' + esc(v.version) + '</b> <span class="muted">(checked at ' + new Date().toISOString().slice(11, 19) + ' UTC)</span>' + (v.notes ? '<br>' + esc(v.notes) : '') +
       (newer ? '' : '<br><span class="ok">You have the latest version.</span>');
-    $('upd_go').disabled = !newer;
-    $('upd_go').textContent = newer ? 'Update to version ' + v.version : 'Up to date';
+    // Mise à jour depuis la 3.13 : l'ancien programme de mise à jour ne copiait pas encore le dossier site/
+    // (page de présentation) ; un second passage, avec le nouveau programme, termine l'installation.
+    const siteOk = newer || await fetch('about.html', { method: 'HEAD', cache: 'no-store' }).then(x => x.ok).catch(() => true);
+    finishing = !newer && !siteOk;
+    $('upd_go').disabled = !newer && siteOk;
+    $('upd_go').textContent = newer ? 'Update to version ' + v.version : finishing ? 'Finish the update (presentation page)' : 'Up to date';
+    if (finishing) el.innerHTML += '<br><span class="err">The presentation page is not installed yet: click the button below once.</span>';
   } catch (e) { el.textContent = 'Cannot check for updates (' + e.message + ').'; $('upd_go').disabled = false; $('upd_go').textContent = 'Update anyway'; }
 }
 async function doUpdate() {
   if (!confirm('Install the latest version of CC User Web on the server?')) return;
   $('upd_state').textContent = 'Update requested from the server…';
+  const asked = Date.now() - 1500;
   try {
     const r = await fetch('/ccws-update', { method: 'POST' });
     const t = await r.text();
@@ -3691,7 +3707,7 @@ async function doUpdate() {
       tries++;
       try {
         const st = await fetch('update.json', { cache: 'no-cache' }).then(x => x.json());
-        if (st.state === 'done' && st.version !== VERSION) { clearInterval(iv); location.reload(); }
+        if (st.state === 'done' && (st.version !== VERSION || (finishing && Date.parse(st.time) >= asked))) { clearInterval(iv); location.reload(); }
         else if (st.state === 'error') { clearInterval(iv); $('upd_state').textContent = 'Update failed: ' + st.message; }
         else $('upd_state').textContent = 'Update: ' + (st.message || st.state);
       } catch (e) { }

@@ -25,6 +25,8 @@ state running "Installation de la version $VER" "$VER"
 install -m 644 "$SRC/index.html" "$WWW/index.html"
 install -m 644 "$SRC/version.json" "$WWW/version.json"
 if [ -d "$SRC/pc" ]; then mkdir -p "$WWW/pc"; for f in "$SRC"/pc/*; do install -m 644 "$f" "$WWW/pc/"; done; fi
+# site/ : page de presentation (about*.html), sitemap.xml et images, copies tels quels dans /var/www/ccuser/
+if [ -d "$SRC/site" ]; then (cd "$SRC/site" && find . -type f) | while IFS= read -r f; do install -D -m 644 "$SRC/site/$f" "$WWW/$f"; done; fi
 install -m 644 "$SRC/cc-ws-bridge.py" /opt/ccuser/cc-ws-bridge.py
 [ -f "$SRC/ccuser-nodes.py" ] && install -m 644 "$SRC/ccuser-nodes.py" /opt/ccuser/ccuser-nodes.py
 [ -f "$SRC/ccuser-lists" ] && install -m 755 "$SRC/ccuser-lists" /etc/cron.daily/ccuser-lists

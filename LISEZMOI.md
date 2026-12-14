@@ -1,6 +1,7 @@
 # CC User Web (usage perso ON6DP) — version 3
 
 Page façon CC User : https://cluster.op0p.be/ccuser/
+Page de présentation (pour Google et Facebook) : https://cluster.op0p.be/ccuser/about-fr.html (aussi about.html en anglais, about-nl.html, about-de.html), produite par `tools/build-about.py` dans le dossier `site/` ; sitemap : https://cluster.op0p.be/ccuser/sitemap.xml
 
 ## Mise à jour vers la version 3 (une seule fois, à la main)
 

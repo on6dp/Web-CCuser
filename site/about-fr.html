@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CC User Web — client DX cluster dans le navigateur, avec pilotage du TRX</title>
+<meta name="description" content="Version web du client DX cluster CC User (VE7CC) : spots CC Cluster et DXSpider, filtres, alarmes, marques LoTW / eQSL ; un clic sur la fréquence règle votre Yaesu ou Icom et remplit Swisslog, Log4OM, HRD, N1MM+…">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://cluster.op0p.be/ccuser/about-fr.html">
+<link rel="alternate" hreflang="en" href="https://cluster.op0p.be/ccuser/about.html"><link rel="alternate" hreflang="fr" href="https://cluster.op0p.be/ccuser/about-fr.html"><link rel="alternate" hreflang="nl" href="https://cluster.op0p.be/ccuser/about-nl.html"><link rel="alternate" hreflang="de" href="https://cluster.op0p.be/ccuser/about-de.html"><link rel="alternate" hreflang="x-default" href="https://cluster.op0p.be/ccuser/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CC User Web">
+<meta property="og:title" content="CC User Web — client DX cluster dans le navigateur, avec pilotage du TRX">
+<meta property="og:description" content="Version web du client DX cluster CC User (VE7CC) : spots CC Cluster et DXSpider, filtres, alarmes, marques LoTW / eQSL ; un clic sur la fréquence règle votre Yaesu ou Icom et remplit Swisslog, Log4OM, HRD, N1MM+…">
+<meta property="og:url" content="https://cluster.op0p.be/ccuser/about-fr.html">
+<meta property="og:image" content="https://cluster.op0p.be/ccuser/img/og-fr.jpg">
+<meta property="og:image:alt" content="CC User Web — client DX cluster dans le navigateur, avec pilotage du TRX">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_BE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cluster.op0p.be/ccuser/img/og-fr.jpg">
+<link rel="preload" as="image" href="img/dx.jpg" imagesrcset="img/dx-800.jpg 800w, img/dx.jpg 1600w" imagesizes="(max-width: 1180px) 100vw, 1148px">
+<style>:root{--bg:#f4f6f9;--bg2:#e9eef5;--card:#fff;--line:#c9d3e0;--text:#10202f;--dim:#41546a;--acc:#0b6fbf;--hi:#e9f6ff;--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-weight:600}
+a{color:var(--acc)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{font-weight:800;font-size:18px;color:var(--text);text-decoration:none}
+.brand b{color:var(--acc)}
+nav.menu{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.menu a{color:var(--dim);text-decoration:none;font-weight:700;font-size:14px;padding:6px 10px;border-radius:10px}
+nav.menu a:hover{background:var(--bg2);color:var(--text)}
+.langs{display:flex;gap:4px}
+.langs a{font-weight:800;font-size:13px;color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:4px 8px;background:#fff}
+.langs a[aria-current]{color:#fff;background:var(--acc);border-color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;border-radius:12px;padding:11px 18px;border:2px solid var(--acc);color:#fff;background:var(--acc)}
+.btn.ghost{background:#fff;color:var(--acc)}
+.btn.small{padding:6px 12px;font-size:14px;border-radius:10px}
+.hero{padding:40px 0 18px;background:linear-gradient(180deg,#dff1ff 0,var(--bg) 100%)}
+.eyebrow{display:inline-block;font-weight:800;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--acc);border:1px solid #9cc8ea;border-radius:999px;padding:4px 12px;background:#fff}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.12;margin:14px 0 12px;font-weight:900}
+h2{font-size:clamp(23px,3vw,32px);line-height:1.2;margin:0 0 10px;font-weight:900}
+h3{font-size:18px;margin:2px 0 6px;font-weight:800}
+.lead{font-size:clamp(16px,1.6vw,19px);color:var(--dim);max-width:880px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 8px}
+.facts{color:var(--dim);font-size:14px;font-weight:700}
+figure{margin:22px 0 0}
+figure img{border-radius:var(--r);border:1px solid var(--line);background:#fff}
+figcaption{color:var(--dim);font-size:14px;margin-top:8px;font-weight:700}
+section{padding:46px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+.intro{color:var(--dim);max-width:880px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card .tag{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--acc);font-weight:800}
+.card p{margin:0;color:var(--dim);font-size:15px}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;margin-top:22px}
+.flow .node{flex:1 1 180px;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px;text-align:center}
+.flow .node b{display:block;font-size:17px}
+.flow .node span{color:var(--dim);font-size:14px}
+.flow .node.srv{border-color:var(--acc);background:var(--hi)}
+.flow .link{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 8px;color:var(--acc);font-weight:800;font-size:13px}
+.flow .link i{font-style:normal;font-size:22px;line-height:1}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-top:10px}
+summary{cursor:pointer;font-weight:800;font-size:17px}
+details p{margin:8px 0 2px;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+@media (max-width:820px){.figs{grid-template-columns:1fr}nav.menu{display:none}.flow{flex-direction:column}.flow .link{padding:6px 0}.flow .link i{transform:rotate(90deg)}}
+@media (max-width:480px){.btn{padding:10px 14px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CC User Web", "applicationCategory": "CommunicationApplication", "operatingSystem": "Windows, macOS, Linux (Google Chrome, Microsoft Edge)", "browserRequirements": "Web Serial (Chrome or Edge) for transceiver control", "softwareVersion": "3.14", "description": "Version web du client DX cluster CC User (VE7CC) : spots CC Cluster et DXSpider, filtres, alarmes, marques LoTW / eQSL ; un clic sur la fréquence règle votre Yaesu ou Icom et remplit Swisslog, Log4OM, HRD, N1MM+…", "url": "https://cluster.op0p.be/ccuser/", "inLanguage": "fr", "image": "https://cluster.op0p.be/ccuser/img/og-fr.jpg", "screenshot": "https://cluster.op0p.be/ccuser/img/dx.jpg", "author": {"@type": "Person", "name": "ON6DP"}, "sameAs": ["https://github.com/on6dp/Web-CCuser"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Faut-il installer CC User ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. CC User Web tourne dans Google Chrome ou Microsoft Edge ; il suffit d’entrer votre indicatif et les nœuds voulus."}}, {"@type": "Question", "name": "Quels DX clusters puis-je utiliser ?", "acceptedAnswer": {"@type": "Answer", "text": "Les nœuds CC Cluster (avec le format CC11 de CC User) et DXSpider, plusieurs à la fois ; la page propose la liste mondiale des DX clusters."}}, {"@type": "Question", "name": "Quels transceivers peut-il régler ?", "acceptedAnswer": {"@type": "Answer", "text": "Yaesu FTDX101MP / D, FTDX10, FTX-1, FT-710, FT-991 / 991A, FT-891, FTDX5000, FTDX3000, Icom IC-7300, IC-7610, IC-705, IC-9700, IC-7100, par Web Serial et le câble USB du TRX."}}, {"@type": "Question", "name": "Ça marche dans Firefox ou Safari ?", "acceptedAnswer": {"@type": "Answer", "text": "Les spots et les filtres oui, le pilotage du TRX non : le Web Serial n’existe que dans Chrome et Edge."}}, {"@type": "Question", "name": "Peut-il remplir mon logiciel de log ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, avec CC User Web Link sur le PC : Swisslog, Log4OM, HRD, Logger32, DXLab, DX4WIN, N1MM+, GridTracker, ou un export ADIF depuis l’onglet Log."}}, {"@type": "Question", "name": "Où sont gardés mes réglages ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans votre navigateur. Une mise à jour de la page ne touche ni vos réglages, ni votre carnet, ni les spots gardés."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="about-fr.html"><b>CC User</b> Web</a>
+<nav class="menu" aria-label="Menu"><a href="#features">Fonctions</a><a href="#trx">TRX</a><a href="#logging">Logiciel de log</a><a href="#faq">Questions</a></nav>
+<div class="langs" role="navigation" aria-label="Langue"><a href="about.html" hreflang="en" lang="en">EN</a><a href="about-fr.html" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="about-nl.html" hreflang="nl" lang="nl">NL</a><a href="about-de.html" hreflang="de" lang="de">DE</a></div>
+<a class="btn small" href="./">Ouvrir CC User Web</a>
+</div></header>
+<main>
+<div class="hero"><div class="wrap">
+<span class="eyebrow">Client DX cluster pour radioamateurs</span>
+<h1>CC User dans votre navigateur — et un clic règle votre TRX.</h1>
+<p class="lead">CC User Web reprend le client DX cluster CC User de VE7CC dans une page web : tous ses onglets, ses filtres et ses alarmes, plusieurs nœuds en même temps. Un clic sur la fréquence d’un spot met votre transceiver sur la fréquence et dans le bon mode, et peut remplir la saisie de QSO de votre logiciel de log.</p>
+<div class="ctas"><a class="btn" href="./">▶ Ouvrir CC User Web</a><a class="btn ghost" href="https://github.com/on6dp/Web-CCuser" rel="noopener">Voir sur GitHub</a></div>
+<p class="facts">Version 3.14 · Chrome ou Edge · guide en FR, EN, NL, DE</p>
+<figure><img src="img/dx.jpg" srcset="img/dx-800.jpg 800w, img/dx.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1148px" width="1600" height="900" alt="La liste DX : spotter, nœud, fréquence, mode, DX, pays, zones CQ / ITU, direction et distance, avec le panneau des bandes à droite."><figcaption>La liste DX : spotter, nœud, fréquence, mode, DX, pays, zones CQ / ITU, direction et distance, avec le panneau des bandes à droite.</figcaption></figure>
+</div></div>
+
+<section id="features"><div class="wrap">
+<h2>Tout CC User, dans une page web</h2><p class="intro">Rien à installer : ouvrez la page, entrez votre indicatif et connectez-vous à vos nœuds DX cluster préférés.</p>
+<div class="grid"><div class="card"><div class="tag">Onglets</div><h3>Tous les onglets de CC User</h3><p>Settings, Country, State, Bands, Users, DX, WWV, Login, Ann, Wx, Mail, Talk, Alarms, Log, LogLink, Config — avec les menus Configuration et Set.</p></div><div class="card"><div class="tag">Nœuds</div><h3>Plusieurs nœuds à la fois</h3><p>Nœuds CC Cluster et DXSpider côte à côte, un nœud principal pour les commandes, et la liste mondiale des DX clusters pour en ajouter un d’un clic.</p></div><div class="card"><div class="tag">Liste DX</div><h3>Lisible d’un coup d’œil</h3><p>Couleurs de CC User, tri, filtres par colonne, bandes et modes, direction et distance, lever et coucher du soleil chez le DX.</p></div><div class="card"><div class="tag">Filtres</div><h3>Filtres du nœud</h3><p>Filtres Country, State et Bands : Ask Cluster les lit, Tell Cluster les envoie et vérifie que le nœud les a pris.</p></div><div class="card"><div class="tag">Alarmes</div><h3>Les nouveaux d’abord</h3><p>Importez votre log ADIF : nouveau pays, nouvelle bande, nouveau mode en couleur ; indicatifs et états surveillés ; son et notification.</p></div><div class="card"><div class="tag">QSL</div><h3>LoTW et eQSL</h3><p>+ LoTW, - eQSL, = les deux devant l’indicatif ; Reject All Except LoTW + eQSL.</p></div></div>
+<div class="figs"><figure><img src="img/bands.jpg" srcset="img/bands-800.jpg 800w, img/bands.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1148px" width="1600" height="900" alt="Onglet Bands : le filtre bandes / modes du nœud et les spots manqués demandés à la connexion." loading="lazy" decoding="async"><figcaption>Onglet Bands : le filtre bandes / modes du nœud et les spots manqués demandés à la connexion.</figcaption></figure><figure><img src="img/country.jpg" srcset="img/country-800.jpg 800w, img/country.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1148px" width="1600" height="900" alt="Onglet Country : les filtres de préfixes du nœud, continent par continent." loading="lazy" decoding="async"><figcaption>Onglet Country : les filtres de préfixes du nœud, continent par continent.</figcaption></figure></div>
+</div></section>
+
+<section id="trx" class="alt"><div class="wrap">
+<h2>Un clic, et le TRX y va</h2><p class="intro">Le Web Serial de Chrome ou Edge parle à votre transceiver par son câble USB — sans programme intermédiaire.</p>
+<div class="grid"><div class="card"><div class="tag">Fréquence et mode</div><h3>Le bon mode</h3><p>FT8 / FT4 / PSK → DATA-U, RTTY → RTTY-L, CW → CW, phonie → LSB sous 10 MHz, USB au-dessus ; d’après le commentaire du spot, sinon le plan de bande IARU Région 1.</p></div><div class="card"><div class="tag">TRX</div><h3>Yaesu et Icom</h3><p>Yaesu FTDX101MP / D, FTDX10, FTX-1, FT-710, FT-991 / 991A, FT-891, FTDX5000, FTDX3000, Icom IC-7300, IC-7610, IC-705, IC-9700, IC-7100.</p></div><div class="card"><div class="tag">Deux récepteurs</div><h3>MAIN ou SUB</h3><p>Ctrl+clic règle l’autre récepteur (SUB / VFO-B) ; clic droit sur la fréquence pour choisir le mode vous-même.</p></div></div>
+</div></section>
+
+<section id="logging"><div class="wrap">
+<h2>Directement dans votre logiciel de log</h2><p class="intro">Le même clic peut remplir la saisie de QSO de votre logiciel avec l’indicatif, la fréquence, le mode et le locator.</p>
+<div class="grid"><div class="card"><div class="tag">UDP WSJT-X</div><h3>Swisslog, Log4OM, GridTracker</h3><p>Le spot part en message UDP WSJT-X : ces programmes remplissent seuls leur saisie de QSO.</p></div><div class="card"><div class="tag">DX cluster local</div><h3>HRD, Logger32, DXLab, DX4WIN, N1MM+</h3><p>Un cluster local sur 127.0.0.1 port 7310 met le spot en tête de leur fenêtre cluster.</p></div><div class="card"><div class="tag">CC User Web Link</div><h3>Un petit programme sur le PC</h3><p>Un programme Python qui tourne en arrière-plan et démarre avec Windows ; installation et mise à jour en un clic.</p></div><div class="card"><div class="tag">ADIF</div><h3>Onglet Log</h3><p>Un petit carnet rempli depuis le spot choisi et le TRX, exporté en ADIF.</p></div></div>
+<figure><img src="img/config.jpg" srcset="img/config-800.jpg 800w, img/config.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1148px" width="1600" height="900" alt="Onglet Config : vos informations et les connexions aux nœuds, chacune avec son indicatif et son SSID." loading="lazy" decoding="async"><figcaption>Onglet Config : vos informations et les connexions aux nœuds, chacune avec son indicatif et son SSID.</figcaption></figure>
+</div></section>
+
+<section id="how" class="alt"><div class="wrap">
+<h2>Comment ça marche</h2><p class="intro">Un navigateur ne peut pas ouvrir de session telnet : un petit relais WebSocket sur le serveur web s’en charge. Il ne se connecte qu’à des nœuds DX cluster, jamais à des adresses privées. Vos réglages, votre carnet et vos spots restent dans votre navigateur.</p>
+<div class="flow"><div class="node"><b>Nœuds DX cluster</b><span>CC Cluster, DXSpider (telnet)</span></div><div class="link" aria-hidden="true"><i>⇄</i>telnet</div><div class="node srv"><b>Serveur web</b><span>cluster.op0p.be, relais WebSocket</span></div><div class="link" aria-hidden="true"><i>⇄</i>HTTPS</div><div class="node"><b>Votre navigateur</b><span>Chrome ou Edge</span></div><div class="link" aria-hidden="true"><i>⇄</i>USB · UDP</div><div class="node"><b>Votre shack</b><span>TRX par USB, logiciel de log par UDP</span></div></div>
+</div></section>
+
+<section id="need"><div class="wrap">
+<h2>Ce qu’il vous faut</h2>
+<div class="grid"><div class="card"><div class="tag">Navigateur</div><h3>Chrome ou Edge</h3><p>Sous Windows, macOS ou Linux. Firefox et Safari affichent les spots mais ne pilotent pas le TRX (pas de Web Serial).</p></div><div class="card"><div class="tag">Transceiver</div><h3>Un câble USB</h3><p>Le port USB du TRX (Enhanced COM Port chez Yaesu). Fermez tout autre programme qui utilise le même port.</p></div><div class="card"><div class="tag">Logiciel de log</div><h3>En option</h3><p>Python sur le PC pour CC User Web Link, si vous voulez que chaque clic arrive dans votre logiciel de log.</p></div></div>
+<div class="ctas"><a class="btn" href="./">▶ Ouvrir CC User Web</a></div>
+</div></section>
+
+<section id="host" class="alt"><div class="wrap">
+<h2>Sur votre propre serveur</h2><p class="intro">CC User Web, c’est une page et un petit relais en Python 3 (bibliothèque standard seulement) derrière nginx. Les nouvelles versions s’installent depuis la page : Help &gt; Update.</p>
+<h3>Documentation</h3>
+<div class="docs"><a class="btn ghost small" href="https://github.com/on6dp/Web-CCuser" rel="noopener">Code source et installation</a><a class="btn ghost small" href="https://www.g4ifb.com/CC_User_Manual.pdf" rel="noopener">Manuel de CC User (ZL2iFB, PDF)</a></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2>Questions fréquentes</h2>
+<details><summary>Faut-il installer CC User ?</summary><p>Non. CC User Web tourne dans Google Chrome ou Microsoft Edge ; il suffit d’entrer votre indicatif et les nœuds voulus.</p></details><details><summary>Quels DX clusters puis-je utiliser ?</summary><p>Les nœuds CC Cluster (avec le format CC11 de CC User) et DXSpider, plusieurs à la fois ; la page propose la liste mondiale des DX clusters.</p></details><details><summary>Quels transceivers peut-il régler ?</summary><p>Yaesu FTDX101MP / D, FTDX10, FTX-1, FT-710, FT-991 / 991A, FT-891, FTDX5000, FTDX3000, Icom IC-7300, IC-7610, IC-705, IC-9700, IC-7100, par Web Serial et le câble USB du TRX.</p></details><details><summary>Ça marche dans Firefox ou Safari ?</summary><p>Les spots et les filtres oui, le pilotage du TRX non : le Web Serial n’existe que dans Chrome et Edge.</p></details><details><summary>Peut-il remplir mon logiciel de log ?</summary><p>Oui, avec CC User Web Link sur le PC : Swisslog, Log4OM, HRD, Logger32, DXLab, DX4WIN, N1MM+, GridTracker, ou un export ADIF depuis l’onglet Log.</p></details><details><summary>Où sont gardés mes réglages ?</summary><p>Dans votre navigateur. Une mise à jour de la page ne touche ni vos réglages, ni votre carnet, ni les spots gardés.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+<span><b>CC User Web · par ON6DP · CC User et CC Cluster sont des programmes de VE7CC</b> · <a href="https://github.com/on6dp/Web-CCuser" rel="noopener">github.com/on6dp/Web-CCuser</a></span>
+<span class="langs"><a href="about.html" hreflang="en" lang="en">EN</a><a href="about-fr.html" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="about-nl.html" hreflang="nl" lang="nl">NL</a><a href="about-de.html" hreflang="de" lang="de">DE</a></span>
+</div></footer>
+</body>
+</html>
