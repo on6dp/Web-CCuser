@@ -56,18 +56,32 @@ En haut à droite : lever / coucher du soleil chez vous, et chez le DX de la lig
 ```bash
 tar -xzf ~/ccuser.tar.gz -C /tmp
 mkdir -p /opt/ccuser /var/www/ccuser
-cp /tmp/ccuser/cc-ws-bridge.py /opt/ccuser/
-cp /tmp/ccuser/index.html /var/www/ccuser/
+cp /tmp/ccuser/cc-ws-bridge.py /tmp/ccuser/ccuser-dxped.py /opt/ccuser/
+cp /tmp/ccuser/index.html /tmp/ccuser/site/dxticker.js /var/www/ccuser/
+install -m 644 /tmp/ccuser/ccuser-dxped.cron /etc/cron.d/ccuser-dxped
 cp /tmp/ccuser/cc-ws-bridge.service /etc/systemd/system/
 cp /tmp/ccuser/ccuser-nginx.conf /etc/nginx/snippets/
 install -m 755 /tmp/ccuser/ccuser-lists /etc/cron.daily/ccuser-lists
 systemctl daemon-reload
 systemctl enable --now cc-ws-bridge
 /etc/cron.daily/ccuser-lists
+python3 /opt/ccuser/ccuser-dxped.py
 ```
 
 Dans `/etc/nginx/sites-enabled/cluster.op0p.be`, bloc `listen 443`, juste après `server_name` :
 `include snippets/ccuser-nginx.conf;` puis `nginx -t && systemctl reload nginx`.
+
+## Bandeau « Actualités DX » (3.15)
+
+Bandeau défilant des DXpéditions en cours et de celles qui commencent dans les 60 jours, sous la barre du haut.
+`ccuser-dxped.py` lit le flux RSS de **NG3K ADXO** (calendrier de Bill Feidt, NG3K, cité dans le bandeau) 4 fois par jour
+(`/etc/cron.d/ccuser-dxped`) et écrit `/var/www/ccuser/data/dxped.json` ; `site/dxticker.js` l'affiche.
+Le même script sert aux autres pages du serveur, en ajoutant avant `</head>` :
+
+- cluster.op0p.be : `<script src="/ccuser/dxticker.js" defer></script>`
+- dx.op0p.be : `<script src="https://cluster.op0p.be/ccuser/dxticker.js" defer></script>` (le JSON est servi avec `Access-Control-Allow-Origin: *`)
+
+Attributs facultatifs : `data-after` (sélecteur de l'élément après lequel placer le bandeau), `data-src` (autre JSON), `data-lang`.
 
 ## Réglages du FTDX101MP
 

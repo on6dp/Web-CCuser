@@ -276,6 +276,8 @@ table.spots thead tr.frow button { padding: 0 6px; font-size: calc(var(--fs) * 0
 #bands button, #modes button { padding: 1px 4px; border-radius: 6px; }
 #bands { grid-template-columns: minmax(3em, 1fr) minmax(2.2em, auto) minmax(2.2em, auto); }
 </style>
+<!-- Bandeau « DX news » : DXpéditions annoncées (NG3K ADXO), lues dans data/dxped.json (ccuser-dxped.py) -->
+<script src="dxticker.js" data-after="#top" defer></script>
 </head>
 <body>
 
@@ -1199,7 +1201,7 @@ function utcHHMM(d) { d = d || new Date(); return String(d.getUTCHours()).padSta
 function listParse(s) { return String(s || '').toUpperCase().split(/[\s,;]+/).map(x => x.trim()).filter(Boolean); }
 
 /* ======================= Réglages ======================= */
-const VERSION = '3.14';
+const VERSION = '3.15';
 const DEFAULTS = {
   conLines: 6, mycall: 'ON6DP', loc: 'JO20', nodeCalls: { 'OP0P': 'ON6DP-7', 'VE7CC-1': 'ON6DP-8', 'ON0DXC': 'ON6DP-9' }, autoNodes: [], cmdNode: 'OP0P',
   rig: 'FTDX101MP', baud: 'auto', civ: '', rts: true, autoCat: false,
@@ -3605,8 +3607,9 @@ for (const b of document.querySelectorAll('.mbtn')) b.addEventListener('click', 
   closeMenus(); if (!was && m.querySelector('.mlist')) m.classList.add('open');
 });
 document.addEventListener('click', ev => { if (!ev.target.closest('.menu')) closeMenus(); });
-const VERSION_DATE = '14 December 2026';
+const VERSION_DATE = '16 December 2026';
 const REVISIONS = [
+  ['3.15', '16-12-2026', 'DX news: a scrolling bar under the menus announces the DXpeditions on the air and those starting within 60 days (call, country, dates; source NG3K ADXO, refreshed 4 times a day on the server). A green dot marks the stations on the air now; a click opens the call on QRZ.com; the bar stops under the mouse. After this update, Help > Update shows Finish the update: click it once.'],
   ['3.14', '14-12-2026', 'Public presentation page in English, French, Dutch and German (about.html, link in Help > About), sitemap and page description for search engines. The updater also installs the files of the site/ folder.'],
   ['3.13','10-12-2026','The height of the top blue window can be changed: drag the bar just under it, or choose it in Settings > Display Options (Hidden, 2 to 30 lines). Double-click the bar to hide or show the window. The setting is remembered.'],
   ['3.12', '08-12-2026', 'User guide also in Dutch (Nederlands) and German (Deutsch). PC instructions of CC User Web Link in English, French, Dutch and German; its install window speaks the language of Windows (CC User Web Link 1.6).'],
@@ -3684,13 +3687,15 @@ async function checkUpdate(verbose) {
     const newer = String(v.version).localeCompare(VERSION, undefined, { numeric: true }) > 0;
     el.innerHTML = 'Installed version: <b>' + VERSION + '</b> — latest version: <b>' + esc(v.version) + '</b> <span class="muted">(checked at ' + new Date().toISOString().slice(11, 19) + ' UTC)</span>' + (v.notes ? '<br>' + esc(v.notes) : '') +
       (newer ? '' : '<br><span class="ok">You have the latest version.</span>');
-    // Mise à jour depuis la 3.13 : l'ancien programme de mise à jour ne copiait pas encore le dossier site/
-    // (page de présentation) ; un second passage, avec le nouveau programme, termine l'installation.
-    const siteOk = newer || await fetch('about.html', { method: 'HEAD', cache: 'no-store' }).then(x => x.ok).catch(() => true);
+    // Le programme de mise à jour déjà installé sur le serveur est celui de la version précédente : il installe la page,
+    // puis le nouveau programme. Un second passage, avec ce nouveau programme, termine l'installation (partie serveur :
+    // DXpéditions…). Le nouveau programme écrit updater.json avec son numéro de version.
+    const upd = newer ? null : await fetch('updater.json', { cache: 'no-store' }).then(x => x.ok ? x.json() : null).catch(() => ({ updater: VERSION }));
+    const siteOk = newer || !!(upd && String(upd.updater).localeCompare(VERSION, undefined, { numeric: true }) >= 0);
     finishing = !newer && !siteOk;
     $('upd_go').disabled = !newer && siteOk;
-    $('upd_go').textContent = newer ? 'Update to version ' + v.version : finishing ? 'Finish the update (presentation page)' : 'Up to date';
-    if (finishing) el.innerHTML += '<br><span class="err">The presentation page is not installed yet: click the button below once.</span>';
+    $('upd_go').textContent = newer ? 'Update to version ' + v.version : finishing ? 'Finish the update' : 'Up to date';
+    if (finishing) el.innerHTML += '<br><span class="err">The server part of version ' + VERSION + ' is not installed yet (DX news): click the button below once.</span>';
   } catch (e) { el.textContent = 'Cannot check for updates (' + e.message + ').'; $('upd_go').disabled = false; $('upd_go').textContent = 'Update anyway'; }
 }
 async function doUpdate() {
@@ -3798,7 +3803,7 @@ if (!('serial' in navigator)) {   // Firefox, Safari : pas de Web Serial
   $('nobrowser_x').addEventListener('click', () => { $('nobrowser').hidden = true; try { sessionStorage.setItem('nobrowser', 'x'); } catch (e) {} });
 }
 applyS(); drawWebButtons(); drawQslLegend(); drawNodes(); renderBands();
-if (S.set.checkUpd) setTimeout(() => checkUpdate(false).then(() => { updAvail = !$('upd_go').disabled && /Update to version/.test($('upd_go').textContent); flagHelp(); }), 4000); updateVfoDisplay(); refreshWorkedStat(); drawTabBadges(); drawUpdater(); drawCountryGrid(); drawStateGrid();
+if (S.set.checkUpd) setTimeout(() => checkUpdate(false).then(() => { updAvail = !$('upd_go').disabled && /Update to version|Finish the update/.test($('upd_go').textContent); flagHelp(); }), 4000); updateVfoDisplay(); refreshWorkedStat(); drawTabBadges(); drawUpdater(); drawCountryGrid(); drawStateGrid();
 loadLists().then(() => { if (S.slog.load) reloadSpots(S.slog.hours); });
 if (!('serial' in navigator)) catMsg('Web Serial not available: Chrome, Edge, Opera or Brave', 'err');
 for (const n of S.nodes) if (n.on && conns[n.id]) conns[n.id].connect();

@@ -1,0 +1,3 @@
+# CC User Web : DXpeditions annoncees (NG3K ADXO) pour le bandeau « DX news » (dxticker.js)
+# Installe par ccuser-update dans /etc/cron.d/ccuser-dxped
+23 */6 * * * root nice -n 19 python3 /opt/ccuser/ccuser-dxped.py >/dev/null 2>&1

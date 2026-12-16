@@ -30,6 +30,9 @@ if [ -d "$SRC/site" ]; then (cd "$SRC/site" && find . -type f) | while IFS= read
 install -m 644 "$SRC/cc-ws-bridge.py" /opt/ccuser/cc-ws-bridge.py
 [ -f "$SRC/ccuser-nodes.py" ] && install -m 644 "$SRC/ccuser-nodes.py" /opt/ccuser/ccuser-nodes.py
 [ -f "$SRC/ccuser-lists" ] && install -m 755 "$SRC/ccuser-lists" /etc/cron.daily/ccuser-lists
+# DXpéditions annoncées (NG3K ADXO) pour le bandeau « DX news » : script, tâche cron (4 fois par jour)
+[ -f "$SRC/ccuser-dxped.py" ] && install -m 644 "$SRC/ccuser-dxped.py" /opt/ccuser/ccuser-dxped.py
+[ -f "$SRC/ccuser-dxped.cron" ] && install -m 644 "$SRC/ccuser-dxped.cron" /etc/cron.d/ccuser-dxped
 for u in cc-ws-bridge.service ccuser-update.service ccuser-update.path; do
   [ -f "$SRC/$u" ] && install -m 644 "$SRC/$u" /etc/systemd/system/$u
 done
@@ -40,6 +43,10 @@ if [ -f "$SRC/ccuser-nginx.conf" ] && ! cmp -s "$SRC/ccuser-nginx.conf" /etc/ngi
   if nginx -t 2>/dev/null; then systemctl reload nginx; else cp "$TMP/nginx.bak" /etc/nginx/snippets/ccuser-nginx.conf; fi
 fi
 [ -f "$SRC/ccuser-update" ] && install -m 755 "$SRC/ccuser-update" /usr/local/sbin/ccuser-update.new && mv /usr/local/sbin/ccuser-update.new /usr/local/sbin/ccuser-update
+# numero du programme de mise a jour qui a fait l'installation (la page propose « Finish the update » s'il est plus ancien)
+printf '{"updater":"%s"}\n' "$VER" > "$WWW/updater.json"; chmod 644 "$WWW/updater.json"
+# premiere lecture des DXpeditions, en arriere-plan (ne retarde pas la fin de la mise a jour)
+[ -f /opt/ccuser/ccuser-dxped.py ] && (timeout 120 nice -n 19 python3 /opt/ccuser/ccuser-dxped.py >/dev/null 2>&1 &)
 state done "Version $VER installee" "$VER"
 systemctl restart cc-ws-bridge
 exit 0
