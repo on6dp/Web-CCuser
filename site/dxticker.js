@@ -113,7 +113,7 @@
     }
     new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     load();
-    setInterval(load, 3 * 3600 * 1000);
+    setInterval(load, 3600 * 1000);       // liste relue toutes les heures, sans recharger la page
     setInterval(render, 3600 * 1000);
   }
   function load() {

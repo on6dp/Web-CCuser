@@ -21,7 +21,7 @@ Presentation page: https://cluster.op0p.be/ccuser/about.html (English · França
 | `cc-ws-bridge.service`, `ccuser-update.path`, `ccuser-update.service` | `/etc/systemd/system/` |
 | `ccuser-nginx.conf` | `/etc/nginx/snippets/` (included in the site's `server` block) |
 | `ccuser-lists` | `/etc/cron.daily/` |
-| `ccuser-dxped.cron` (DXpeditions for the « DX news » bar, `site/dxticker.js`; writes `/var/www/ccuser/data/dxped.json` every 6 h from the NG3K ADXO RSS feed) | `/etc/cron.d/ccuser-dxped` |
+| `ccuser-dxped.cron` (DXpeditions for the « DX news » bar, `site/dxticker.js`; writes `/var/www/ccuser/data/dxped.json` every 3 h from the NG3K ADXO RSS feed) | `/etc/cron.d/ccuser-dxped` |
 | `ccuser-update` | `/usr/local/sbin/` |
 
 Installation (in French): see [LISEZMOI.md](LISEZMOI.md). Once installed, new versions are installed from the page: **Help > Update**.

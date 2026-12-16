@@ -30,7 +30,7 @@ if [ -d "$SRC/site" ]; then (cd "$SRC/site" && find . -type f) | while IFS= read
 install -m 644 "$SRC/cc-ws-bridge.py" /opt/ccuser/cc-ws-bridge.py
 [ -f "$SRC/ccuser-nodes.py" ] && install -m 644 "$SRC/ccuser-nodes.py" /opt/ccuser/ccuser-nodes.py
 [ -f "$SRC/ccuser-lists" ] && install -m 755 "$SRC/ccuser-lists" /etc/cron.daily/ccuser-lists
-# DXpéditions annoncées (NG3K ADXO) pour le bandeau « DX news » : script, tâche cron (4 fois par jour)
+# DXpéditions annoncées (NG3K ADXO) pour le bandeau « DX news » : script, tâche cron (toutes les 3 heures)
 [ -f "$SRC/ccuser-dxped.py" ] && install -m 644 "$SRC/ccuser-dxped.py" /opt/ccuser/ccuser-dxped.py
 [ -f "$SRC/ccuser-dxped.cron" ] && install -m 644 "$SRC/ccuser-dxped.cron" /etc/cron.d/ccuser-dxped
 for u in cc-ws-bridge.service ccuser-update.service ccuser-update.path; do

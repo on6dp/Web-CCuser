@@ -74,7 +74,7 @@ Dans `/etc/nginx/sites-enabled/cluster.op0p.be`, bloc `listen 443`, juste après
 ## Bandeau « Actualités DX » (3.15)
 
 Bandeau défilant des DXpéditions en cours et de celles qui commencent dans les 60 jours, sous la barre du haut.
-`ccuser-dxped.py` lit le flux RSS de **NG3K ADXO** (calendrier de Bill Feidt, NG3K, cité dans le bandeau) 4 fois par jour
+`ccuser-dxped.py` lit le flux RSS de **NG3K ADXO** (calendrier de Bill Feidt, NG3K, cité dans le bandeau) toutes les 3 heures
 (`/etc/cron.d/ccuser-dxped`) et écrit `/var/www/ccuser/data/dxped.json` ; `site/dxticker.js` l'affiche.
 Le même script sert aux autres pages du serveur, en ajoutant avant `</head>` :
 

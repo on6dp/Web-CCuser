@@ -2,7 +2,7 @@
 """ccuser-dxped : DXpéditions annoncées (flux RSS NG3K ADXO) -> /var/www/ccuser/data/dxped.json
 
 Lu par le bandeau « Actualités DX » (dxticker.js) de CC User Web, de cluster.op0p.be et de dx.op0p.be.
-Lancé par /etc/cron.d/ccuser-dxped (4 fois par jour) et une fois par ccuser-update.
+Lancé par /etc/cron.d/ccuser-dxped (toutes les 3 heures) et une fois par ccuser-update.
 Garde les opérations en cours et celles qui commencent dans les 60 jours, triées par date de début.
 """
 import datetime as dt
