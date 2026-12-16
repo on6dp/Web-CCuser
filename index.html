@@ -1201,7 +1201,7 @@ function utcHHMM(d) { d = d || new Date(); return String(d.getUTCHours()).padSta
 function listParse(s) { return String(s || '').toUpperCase().split(/[\s,;]+/).map(x => x.trim()).filter(Boolean); }
 
 /* ======================= Réglages ======================= */
-const VERSION = '3.15';
+const VERSION = '3.16';
 const DEFAULTS = {
   conLines: 6, mycall: 'ON6DP', loc: 'JO20', nodeCalls: { 'OP0P': 'ON6DP-7', 'VE7CC-1': 'ON6DP-8', 'ON0DXC': 'ON6DP-9' }, autoNodes: [], cmdNode: 'OP0P',
   rig: 'FTDX101MP', baud: 'auto', civ: '', rts: true, autoCat: false,
@@ -3609,6 +3609,7 @@ for (const b of document.querySelectorAll('.mbtn')) b.addEventListener('click', 
 document.addEventListener('click', ev => { if (!ev.target.closest('.menu')) closeMenus(); });
 const VERSION_DATE = '16 December 2026';
 const REVISIONS = [
+  ['3.16', '16-12-2026', 'DX news: the server reads the NG3K ADXO feed more tolerantly (works with older Python versions and with small errors in the feed).'],
   ['3.15', '16-12-2026', 'DX news: a scrolling bar under the menus announces the DXpeditions on the air and those starting within 60 days (call, country, dates; source NG3K ADXO, refreshed 4 times a day on the server). A green dot marks the stations on the air now; a click opens the call on QRZ.com; the bar stops under the mouse. After this update, Help > Update shows Finish the update: click it once.'],
   ['3.14', '14-12-2026', 'Public presentation page in English, French, Dutch and German (about.html, link in Help > About), sitemap and page description for search engines. The updater also installs the files of the site/ folder.'],
   ['3.13','10-12-2026','The height of the top blue window can be changed: drag the bar just under it, or choose it in Settings > Display Options (Hidden, 2 to 30 lines). Double-click the bar to hide or show the window. The setting is remembered.'],
