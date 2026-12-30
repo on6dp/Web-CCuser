@@ -81,8 +81,8 @@ tr.st-WATCH td { background-color: #a9efa9; }
 #bands button { padding: 0 4px; font: bold calc(var(--fs) * 0.78) Consolas, monospace; border: 1px solid #888; background: #eee; text-decoration: underline; }
 #bands button.off { background: #fff; color: #aaa; text-decoration: none; }
 #bands .cnt { font: bold calc(var(--fs) * 0.72) Consolas, monospace; text-align: right; }
-#modes { display: flex; gap: 2px; min-width: 0; }
-#modes button { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; padding: 1px 0; font: bold calc(var(--fs) * 0.58) Consolas, monospace; border: 1px solid #2a7a2a; background: #c8f0c8; color: #063; }
+#modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; min-width: 0; }
+#modes button { min-width: 0; overflow: hidden; white-space: nowrap; padding: 2px 0; font: 900 calc(var(--fs) * 0.66) Consolas, monospace; letter-spacing: .02em; border: 1px solid #2a7a2a; background: #c8f0c8; color: #063; }
 #modes button.off { background: #eee; color: #999; border-color: #bbb; text-decoration: line-through; }
 #lockbtn.on { background: #f66; color: #fff; }
 #alarmbtn.on { background: #f66; color: #fff; }
@@ -373,7 +373,7 @@ table.spots thead tr.frow button { padding: 0 6px; font-size: calc(var(--fs) * 0
     </div>
     <button id="lockbtn" title="Freezes the display (spots keep coming in)">Lock</button>
     <div class="box" id="bands"></div>
-    <div id="modes" title="Green = shown, grey and crossed out = hidden. Click to show / hide that mode."><button data-m="CW">CW</button><button data-m="PH">PH</button><button data-m="DIG">DIG</button></div>
+    <div id="modes" title="Green = shown, grey and crossed out = hidden. Click: show / hide that mode. Double-click: this mode only, all other modes hidden (double-click again: all modes). With single clicks, other modes (PSK, JS8...) stay shown."><button data-m="SSB">SSB</button><button data-m="CW">CW</button><button data-m="FT8">FT8</button><button data-m="FT4">FT4</button><button data-m="FT2">FT2</button><button data-m="RTTY">RTTY</button></div>
     <button id="alarmbtn" title="Alarm sound: click to mute / unmute">Alarm</button>
     <div class="box" id="wwvbox" title="Latest WWV / WCY values">WWV : —</div>
     <div class="box" id="qslchkbox"><input type="text" id="qslchk" size="1" placeholder="LoTW / eQSL ?" title="Type a callsign: is it a LoTW / eQSL user?"><div id="qslchk_r"></div></div>
@@ -1201,13 +1201,13 @@ function utcHHMM(d) { d = d || new Date(); return String(d.getUTCHours()).padSta
 function listParse(s) { return String(s || '').toUpperCase().split(/[\s,;]+/).map(x => x.trim()).filter(Boolean); }
 
 /* ======================= Réglages ======================= */
-const VERSION = '3.18';
+const VERSION = '3.19';
 const DEFAULTS = {
   conLines: 6, mycall: 'ON6DP', loc: 'JO20', nodeCalls: { 'OP0P': 'ON6DP-7', 'VE7CC-1': 'ON6DP-8', 'ON0DXC': 'ON6DP-9' }, autoNodes: [], cmdNode: 'OP0P',
   rig: 'FTDX101MP', baud: 'auto', civ: '', rts: true, autoCat: false,
   vfo: 'A', modesrc: 'comment', rtty: 'RTTY-L', digi: 'DATA-U', fs: 24, max: 1000,
   init: 'set/ve7cc', initSpider: '',
-  bandsOff: [], modesOff: [], showdx: true, showskim: true,
+  bandsOff: [], modesOff: [], mbOff: null, mbOnly: '', showdx: true, showskim: true,
   dxContOff: [], spContOff: [], cqOnly: '',
   alNew: true, alBand: true, alMode: false, alWatch: '', alSound: true, alNotify: false,
   disp: 'all', bobAnn: true, missedOn: true, missedN: 50,
@@ -1218,6 +1218,12 @@ const DEFAULTS = {
   fLocal: {}, cfType: 'DOC', cfCont: 'EU', sfType: 'DOS', bm: { mode: 'REJECT', list: [] }
 };
 let S = Object.assign({}, DEFAULTS, lsGet('ccuserweb', {}));
+const MODE_BTNS = ['SSB', 'CW', 'FT8', 'FT4', 'FT2', 'RTTY'];
+if (!Array.isArray(S.mbOff)) {   // 3.19 : anciens boutons CW / PH / DIG -> SSB CW FT8 FT4 FT2 RTTY
+  const o = S.modesOff || [];
+  S.mbOff = [].concat(o.includes('PH') ? ['SSB'] : [], o.includes('CW') ? ['CW'] : [], o.includes('DIG') ? ['FT8', 'FT4', 'FT2', 'RTTY'] : []);
+  S.modesOff = [];
+}
 S.nodeCalls = Object.assign({}, DEFAULTS.nodeCalls, S.nodeCalls || {});
 S.set = Object.assign({}, DEFAULTS.set, S.set || {});
 S.cf = Object.assign({}, DEFAULTS.cf, S.cf || {});
@@ -1378,6 +1384,7 @@ function spotMode(sp) {
   const w = re => new RegExp('[^A-Z0-9](' + re + ')[^A-Z0-9]').test(c);
   if (/RBNFT8/.test(node) || w('FT8')) return 'FT8';
   if (/RBNFT4/.test(node) || w('FT4')) return 'FT4';
+  if (w('FT2')) return 'FT2';
   if (w('JS8')) return 'JS8';
   if (w('MSK144')) return 'MSK144';
   if (w('Q65')) return 'Q65';
@@ -1903,7 +1910,7 @@ function visible(sp) {
   if (sp.skim ? !S.showskim : !S.showdx) return false;
   if (S.bandsOff.includes(sp.band ? sp.band[0] : 'other')) return false;
   if (S.bandSel && S.bandSel.length && !(sp.band && S.bandSel.includes(sp.band[0]))) return false;
-  if (sp.cat && S.modesOff.includes(sp.cat)) return false;
+  if (S.mbOnly ? sp.smode !== S.mbOnly : (sp.smode && S.mbOff.includes(sp.smode))) return false;
   if (sp.cont && S.dxContOff.includes(sp.cont)) return false;
   if (sp.spCont && S.spContOff.includes(sp.spCont)) return false;
   if (!inCq(sp.cq, S.cqOnly)) return false;
@@ -2135,12 +2142,25 @@ $('bands').addEventListener('click', ev => {
   $('tablewrap').scrollTop = 0;
   hint(sel.length ? 'Bands shown: ' + sel.join(', ') + ' m' : 'All bands');
 });
+let modeClickT = null;
 $('modes').addEventListener('click', ev => {
   const m = ev.target.dataset && ev.target.dataset.m; if (!m) return;
-  S.modesOff = S.modesOff.includes(m) ? S.modesOff.filter(x => x !== m) : S.modesOff.concat(m);
-  saveS(); syncModeBtns(); dirty = true; render();
+  clearTimeout(modeClickT);
+  modeClickT = setTimeout(() => {   // attendre un éventuel double-clic
+    if (S.mbOnly) { S.mbOff = MODE_BTNS.filter(x => x !== S.mbOnly); S.mbOnly = ''; }   // on quitte « ce mode seul »
+    S.mbOff = S.mbOff.includes(m) ? S.mbOff.filter(x => x !== m) : S.mbOff.concat(m);
+    saveS(); syncModeBtns(); dirty = true; render();
+  }, 250);
 });
-function syncModeBtns() { for (const b of document.querySelectorAll('#modes button')) { const off = S.modesOff.includes(b.dataset.m); b.classList.toggle('off', off); b.title = b.dataset.m + (off ? ' spots hidden: click to show them' : ' spots shown: click to hide them'); } }
+$('modes').addEventListener('dblclick', ev => {
+  const m = ev.target.dataset && ev.target.dataset.m; if (!m) return;
+  clearTimeout(modeClickT);
+  const isOnly = S.mbOnly === m;
+  S.mbOnly = isOnly ? '' : m; S.mbOff = [];
+  saveS(); syncModeBtns(); dirty = true; render();
+  hint(isOnly ? 'All modes shown' : m + ' spots only (double-click ' + m + ' again: all modes)');
+});
+function syncModeBtns() { for (const b of document.querySelectorAll('#modes button')) { const off = S.mbOnly ? S.mbOnly !== b.dataset.m : S.mbOff.includes(b.dataset.m); b.classList.toggle('off', off); b.title = b.dataset.m + (off ? ' spots hidden: click to show them' : ' spots shown: click to hide them') + '. Double-click: ' + b.dataset.m + ' only.'; } }
 $('showdx').addEventListener('change', e => { S.showdx = e.target.checked; saveS(); dirty = true; render(); });
 $('showskim').addEventListener('change', e => { S.showskim = e.target.checked; saveS(); dirty = true; render(); });
 $('lockbtn').addEventListener('click', e => {
@@ -3609,6 +3629,7 @@ for (const b of document.querySelectorAll('.mbtn')) b.addEventListener('click', 
 document.addEventListener('click', ev => { if (!ev.target.closest('.menu')) closeMenus(); });
 const VERSION_DATE = '30 December 2026';
 const REVISIONS = [
+  ['3.19','30-12-2026','Mode buttons in the right-hand panel: SSB, CW, FT8, FT4, FT2 and RTTY (in place of CW / PH / DIG), bolder. Click: show / hide that mode. Double-click: that mode only (all other modes hidden), double-click again: all modes. The mode is the one of the Mode column; FT2 spots are recognised from the comment. With single clicks, spots of other modes (PSK, JS8...) stay visible.'],
   ['3.18','30-12-2026','CW / PH / DIG buttons are easier to read: green = mode shown, grey and crossed out = mode hidden, with a tooltip. The right-hand panel no longer cuts off the DIG button when its scroll bar appears.'],
   ['3.17', '16-12-2026', 'DX news: the bar now scrolls also when the animations are turned off in Windows (it still stops under the mouse). The list is read every 3 hours on the server and every hour by the page.'],
   ['3.16', '16-12-2026', 'DX news: the server reads the NG3K ADXO feed more tolerantly (works with older Python versions and with small errors in the feed).'],

@@ -1,1 +1,1 @@
-{"version": "3.18", "notes": "CW / PH / DIG buttons: green = shown, grey and crossed out = hidden. DIG button no longer cut off."}
+{"version": "3.19", "notes": "Mode buttons SSB, CW, FT8, FT4, FT2, RTTY: click = show / hide, double-click = that mode only."}
