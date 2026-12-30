@@ -262,7 +262,9 @@ fieldset { border-radius: 10px; }
 #bands button.bsel { background: #ffe680; border-color: #b08800; box-shadow: inset 0 0 0 1px #b08800; }
 table.spots thead th.sortable { cursor: pointer; user-select: none; }
 table.spots thead th.sortable:hover { background: #e6efff; }
-table.spots thead tr.frow th { top: calc(var(--fs) * 1.45); padding: 1px 2px; background: #f4f4f4; }
+table.spots thead tr.frow th { top: var(--hrow, calc(var(--fs) * 1.45)); padding: 1px 2px; background: #f4f4f4; }
+/* bande blanche derrière les titres : rien ne transparaît entre la ligne des titres et celle des filtres */
+table.spots thead tr:first-child th { box-shadow: 0 2px 0 #fff, 0 -2px 0 #fff; }
 table.spots thead tr.frow input { width: 100%; min-width: 2.2em; box-sizing: border-box; font: bold calc(var(--fs) * 0.55) Consolas, monospace; padding: 1px 4px; border-radius: 6px; }
 /* largeurs de colonnes réglables (bord droit du titre) ; « Country: comment » prend la place restante */
 table.spots { width: 100%; table-layout: fixed; }
@@ -1214,7 +1216,7 @@ function utcHHMM(d) { d = d || new Date(); return String(d.getUTCHours()).padSta
 function listParse(s) { return String(s || '').toUpperCase().split(/[\s,;]+/).map(x => x.trim()).filter(Boolean); }
 
 /* ======================= Réglages ======================= */
-const VERSION = '3.20';
+const VERSION = '3.21';
 const DEFAULTS = {
   conLines: 6, mycall: 'ON6DP', loc: 'JO20', nodeCalls: { 'OP0P': 'ON6DP-7', 'VE7CC-1': 'ON6DP-8', 'ON0DXC': 'ON6DP-9' }, autoNodes: [], cmdNode: 'OP0P',
   rig: 'FTDX101MP', baud: 'auto', civ: '', rts: true, autoCat: false,
@@ -2077,7 +2079,7 @@ $('thead').addEventListener('input', ev => {
 function render() {
   if (!dirty || locked || pointerDown) return;
   dirty = false;
-  drawHead();
+  drawHead(); syncHeadRow();
   const rows = [], C = S.cols;
   let order = spots.map((sp, idx) => [sp, idx]).filter(([sp]) => visible(sp));
   order = order.filter(([sp]) => colfPass(sp));
@@ -3644,6 +3646,7 @@ for (const b of document.querySelectorAll('.mbtn')) b.addEventListener('click', 
 document.addEventListener('click', ev => { if (!ev.target.closest('.menu')) closeMenus(); });
 const VERSION_DATE = '30 December 2026';
 const REVISIONS = [
+  ['3.21','30-12-2026','Spot list: the column titles and the filter row stay fixed together at the top when you scroll; spots no longer show through between them, whatever the text size.'],
   ['3.20','30-12-2026','A yellow bar at the top tells every user when a new version has been installed on the server, with a Reload button (checked every 10 minutes and when you come back to the tab). Only the sysop can start a server update: Help > Update > Sysop, enter the key of the server (cat /etc/ccuser/update.key) once. Help shows red for a new version only for the sysop. The LogLink tab tells when a newer CC User Web Link is available.'],
   ['3.19','30-12-2026','Mode buttons in the right-hand panel: SSB, CW, FT8, FT4, FT2 and RTTY (in place of CW / PH / DIG), bolder. Click: show / hide that mode. Double-click: that mode only (all other modes hidden), double-click again: all modes. The mode is the one of the Mode column; FT2 spots are recognised from the comment. With single clicks, spots of other modes (PSK, JS8...) stay visible.'],
   ['3.18','30-12-2026','CW / PH / DIG buttons are easier to read: green = mode shown, grey and crossed out = mode hidden, with a tooltip. The right-hand panel no longer cuts off the DIG button when its scroll bar appears.'],
@@ -3846,10 +3849,15 @@ function tooWide() {
   const comm = document.querySelector('#thead th.c-comm');   // garder au moins ~18 caractères pour « Country & Comments »
   return !!(comm && comm.offsetParent && comm.getBoundingClientRect().width < effFs * 0.55 * 18);
 }
+function syncHeadRow() {
+  const th = document.querySelector('#thead tr:first-child th');
+  if (th) document.documentElement.style.setProperty('--hrow', (th.getBoundingClientRect().height - 1) + 'px');
+}
 function fitText() {
   const set = v => { effFs = v; document.documentElement.style.setProperty('--fs', v + 'px'); };
   let f = +S.fs || 24; set(f);
   if (S.autoFit !== false) while (f > 11 && tooWide()) set(--f);
+  syncHeadRow();
 }
 let fitTimer = null;
 window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitText, 120); });
