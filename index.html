@@ -75,15 +75,15 @@ tr.st-BAND td { background-color: #ffcf7a; }
 tr.st-MODE td { background-color: #fff07a; }
 tr.st-WATCH td { background-color: #a9efa9; }
 
-#side { width: calc(var(--fs) * 8); display: flex; flex-direction: column; gap: 5px; font-size: calc(var(--fs) * 0.58); overflow-y: auto; }
+#side { width: calc(var(--fs) * 8); overflow-x: hidden; scrollbar-gutter: stable; display: flex; flex-direction: column; gap: 5px; font-size: calc(var(--fs) * 0.58); overflow-y: auto; }
 #side label { display: inline-flex; align-items: center; gap: 3px; }
 #bands { display: grid; grid-template-columns: 1fr auto; gap: 1px 4px; align-items: center; }
 #bands button { padding: 0 4px; font: bold calc(var(--fs) * 0.78) Consolas, monospace; border: 1px solid #888; background: #eee; text-decoration: underline; }
 #bands button.off { background: #fff; color: #aaa; text-decoration: none; }
 #bands .cnt { font: bold calc(var(--fs) * 0.72) Consolas, monospace; text-align: right; }
-#modes { display: flex; gap: 2px; }
-#modes button { flex: 1; padding: 1px 0; font: bold calc(var(--fs) * 0.58) Consolas, monospace; border: 1px solid #888; background: #eee; }
-#modes button.off { background: #fff; color: #aaa; }
+#modes { display: flex; gap: 2px; min-width: 0; }
+#modes button { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; padding: 1px 0; font: bold calc(var(--fs) * 0.58) Consolas, monospace; border: 1px solid #2a7a2a; background: #c8f0c8; color: #063; }
+#modes button.off { background: #eee; color: #999; border-color: #bbb; text-decoration: line-through; }
 #lockbtn.on { background: #f66; color: #fff; }
 #alarmbtn.on { background: #f66; color: #fff; }
 .box { border: 1px solid #aaa; padding: 3px; background: #fff; }
@@ -373,7 +373,7 @@ table.spots thead tr.frow button { padding: 0 6px; font-size: calc(var(--fs) * 0
     </div>
     <button id="lockbtn" title="Freezes the display (spots keep coming in)">Lock</button>
     <div class="box" id="bands"></div>
-    <div id="modes"><button data-m="CW">CW</button><button data-m="PH">PH</button><button data-m="DIG">DIG</button></div>
+    <div id="modes" title="Green = shown, grey and crossed out = hidden. Click to show / hide that mode."><button data-m="CW">CW</button><button data-m="PH">PH</button><button data-m="DIG">DIG</button></div>
     <button id="alarmbtn" title="Alarm sound: click to mute / unmute">Alarm</button>
     <div class="box" id="wwvbox" title="Latest WWV / WCY values">WWV : —</div>
     <div class="box" id="qslchkbox"><input type="text" id="qslchk" size="1" placeholder="LoTW / eQSL ?" title="Type a callsign: is it a LoTW / eQSL user?"><div id="qslchk_r"></div></div>
@@ -1201,7 +1201,7 @@ function utcHHMM(d) { d = d || new Date(); return String(d.getUTCHours()).padSta
 function listParse(s) { return String(s || '').toUpperCase().split(/[\s,;]+/).map(x => x.trim()).filter(Boolean); }
 
 /* ======================= Réglages ======================= */
-const VERSION = '3.17';
+const VERSION = '3.18';
 const DEFAULTS = {
   conLines: 6, mycall: 'ON6DP', loc: 'JO20', nodeCalls: { 'OP0P': 'ON6DP-7', 'VE7CC-1': 'ON6DP-8', 'ON0DXC': 'ON6DP-9' }, autoNodes: [], cmdNode: 'OP0P',
   rig: 'FTDX101MP', baud: 'auto', civ: '', rts: true, autoCat: false,
@@ -2140,7 +2140,7 @@ $('modes').addEventListener('click', ev => {
   S.modesOff = S.modesOff.includes(m) ? S.modesOff.filter(x => x !== m) : S.modesOff.concat(m);
   saveS(); syncModeBtns(); dirty = true; render();
 });
-function syncModeBtns() { for (const b of document.querySelectorAll('#modes button')) b.classList.toggle('off', S.modesOff.includes(b.dataset.m)); }
+function syncModeBtns() { for (const b of document.querySelectorAll('#modes button')) { const off = S.modesOff.includes(b.dataset.m); b.classList.toggle('off', off); b.title = b.dataset.m + (off ? ' spots hidden: click to show them' : ' spots shown: click to hide them'); } }
 $('showdx').addEventListener('change', e => { S.showdx = e.target.checked; saveS(); dirty = true; render(); });
 $('showskim').addEventListener('change', e => { S.showskim = e.target.checked; saveS(); dirty = true; render(); });
 $('lockbtn').addEventListener('click', e => {
@@ -3607,8 +3607,9 @@ for (const b of document.querySelectorAll('.mbtn')) b.addEventListener('click', 
   closeMenus(); if (!was && m.querySelector('.mlist')) m.classList.add('open');
 });
 document.addEventListener('click', ev => { if (!ev.target.closest('.menu')) closeMenus(); });
-const VERSION_DATE = '16 December 2026';
+const VERSION_DATE = '30 December 2026';
 const REVISIONS = [
+  ['3.18','30-12-2026','CW / PH / DIG buttons are easier to read: green = mode shown, grey and crossed out = mode hidden, with a tooltip. The right-hand panel no longer cuts off the DIG button when its scroll bar appears.'],
   ['3.17', '16-12-2026', 'DX news: the bar now scrolls also when the animations are turned off in Windows (it still stops under the mouse). The list is read every 3 hours on the server and every hour by the page.'],
   ['3.16', '16-12-2026', 'DX news: the server reads the NG3K ADXO feed more tolerantly (works with older Python versions and with small errors in the feed).'],
   ['3.15', '16-12-2026', 'DX news: a scrolling bar under the menus announces the DXpeditions on the air and those starting within 60 days (call, country, dates; source NG3K ADXO, refreshed every 3 hours on the server). A green dot marks the stations on the air now; a click opens the call on QRZ.com; the bar stops under the mouse. After this update, Help > Update shows Finish the update: click it once.'],
