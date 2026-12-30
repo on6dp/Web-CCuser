@@ -193,6 +193,9 @@ pre.cc { margin: 0; white-space: pre; }
 #ll_wrap { max-width: 70em; }
 .guidewarn { background: #fff1b8; border: 1px solid #d9a400; border-radius: 8px; padding: 6px 10px; max-width: 70em; }
 .guidetab { margin: 8px 0 10px; max-width: 70em; } .guidetab td, .guidetab th { vertical-align: top; padding: 3px 8px; border-bottom: 1px solid #ddd; text-align: left; }
+#newver { background: #fff1b8; border-bottom: 2px solid #d9a400; padding: 6px 12px; font-weight: bold; display: flex; gap: 10px; align-items: center; }
+#newver[hidden] { display: none; }
+#newver button { border-radius: 8px; font-weight: bold; }
 #nobrowser { background: #fff1b8; border-bottom: 2px solid #d9a400; padding: 6px 12px; font-weight: bold; display: flex; gap: 10px; align-items: center; }
 #nobrowser[hidden] { display: none; }
 #nobrowser button { margin-left: auto; padding: 0 8px; }
@@ -281,6 +284,7 @@ table.spots thead tr.frow button { padding: 0 6px; font-size: calc(var(--fs) * 0
 </head>
 <body>
 
+<div id="newver" hidden><span id="newver_t"></span> <button type="button" id="newver_go">Reload</button> <button type="button" id="newver_x" title="Hide">✕</button></div>
 <div id="nobrowser" hidden><span><b>This browser cannot control the transceiver</b> (no Web Serial): please use <b>Google Chrome</b> or <b>Microsoft Edge</b> (also Opera, Brave). Firefox and Safari show the spots, but a click on a frequency cannot tune the TRX.</span> <button type="button" id="nobrowser_x" title="Hide">✕</button></div>
 <div id="top">
   <div class="menus">
@@ -782,6 +786,11 @@ table.spots thead tr.frow button { padding: 0 6px; font-size: calc(var(--fs) * 0
     <p id="upd_state">—</p>
     <p id="upd_lists"></p>
     <p><button id="upd_check2">Check</button> <button id="upd_go">Update</button></p>
+    <p id="upd_user" class="note">New versions are installed on the server by the sysop. When it is done, a yellow bar at the top of the page offers to reload it.</p>
+    <details id="upd_sysop"><summary class="note">Sysop</summary>
+      <p class="note">Sysop key (on the server: <code>cat /etc/ccuser/update.key</code>). It stays in this browser only.</p>
+      <p><input type="password" id="upd_key" size="28" autocomplete="off"> <button type="button" id="upd_keysave">Save key</button> <button type="button" id="upd_keyforget">Forget key</button> <span id="upd_keystate" class="muted"></span></p>
+    </details>
   </fieldset>
   <div id="guide"><p class="langnav"><a href="#guide-en">English</a> · <a href="#guide-fr">Français</a> · <a href="#guide-nl">Nederlands</a> · <a href="#guide-de">Deutsch</a></p>
 <div id="guide-en">
@@ -845,6 +854,7 @@ Its chapters on DX spots, cluster filters and node settings apply here too; the 
 
 <h3>6. Update and lists</h3>
 <p><b>Help &gt; Update</b>: <b>Check</b> compares your version with the latest published one; <b>Update</b> asks the server to install it, then the page reloads by itself. Your settings, logbook and kept spots are not touched (they are stored in the browser).</p>
+<p><b>Sysop only</b>: <b>Update</b> appears only after the sysop has entered the server key once in Help &gt; Update &gt; <b>Sysop</b> (on the server: <code>cat /etc/ccuser/update.key</code>). Other users see no Update button: when a new version is installed, a <b>yellow bar</b> at the top of the page tells them, with a <b>Reload</b> button. The LogLink tab also tells when a newer CC User Web Link is available for the PC.</p>
 <p><b>Lists</b>: the server downloads cty.dat (countries), the LoTW and eQSL user lists every night, and the DX cluster node list (dxcluster.info) every week — nothing to do on your side.
 If a list is more than 3 days old, its counter turns red in Settings &gt; Updater, the Help menu turns red (<b>Help (lists)</b>) and Help &gt; Update says what to run on the VPS.
 If the address of one of <i>your</i> nodes changed in the new node list, Config &gt; Node Connections shows it with <b>Apply</b> / <b>Ignore</b>.</p>
@@ -936,6 +946,7 @@ Ses chapitres sur les spots, les filtres du cluster et les réglages du nœud va
 
 <h3>6. Mise à jour et listes</h3>
 <p><b>Help &gt; Update</b> : <b>Check</b> compare votre version avec la dernière publiée ; <b>Update</b> demande au serveur de l'installer, puis la page se recharge toute seule. Vos réglages, votre carnet et les spots gardés ne sont pas touchés (ils sont dans le navigateur).</p>
+<p><b>Réservé au sysop</b> : le bouton <b>Update</b> n'apparaît qu'une fois que le sysop a saisi la clé du serveur dans Help &gt; Update &gt; <b>Sysop</b> (sur le serveur : <code>cat /etc/ccuser/update.key</code>). Les autres utilisateurs n'ont pas de bouton Update : quand une nouvelle version est installée, une <b>barre jaune</b> en haut de la page les prévient, avec un bouton <b>Reload</b>. L'onglet LogLink signale aussi quand une version plus récente de CC User Web Link existe pour le PC.</p>
 <p><b>Listes</b> : le serveur télécharge chaque nuit cty.dat (les pays) et les listes LoTW et eQSL, et chaque semaine la liste des DX clusters (dxcluster.info) — rien à faire de votre côté.
 Si une liste a plus de 3 jours, son compteur passe en rouge dans Settings &gt; Updater, le menu Help passe en rouge (<b>Help (lists)</b>) et Help &gt; Update indique la commande à lancer sur le VPS.
 Si l'adresse d'un de <i>vos</i> nœuds a changé dans la nouvelle liste, Config &gt; Node Connections l'affiche avec <b>Apply</b> / <b>Ignore</b>.</p>
@@ -1027,6 +1038,7 @@ De hoofdstukken over DX-spots, clusterfilters en node-instellingen gelden ook hi
 
 <h3>6. Updates en lijsten</h3>
 <p><b>Help &gt; Update</b>: <b>Check</b> vergelijkt uw versie met de laatst gepubliceerde; <b>Update</b> vraagt de server die te installeren, daarna herlaadt de pagina vanzelf. Uw instellingen, logboek en bewaarde spots blijven ongemoeid (ze staan in de browser).</p>
+<p><b>Alleen voor de sysop</b>: de knop <b>Update</b> verschijnt pas nadat de sysop de sleutel van de server eenmaal heeft ingevuld in Help &gt; Update &gt; <b>Sysop</b> (op de server: <code>cat /etc/ccuser/update.key</code>). Andere gebruikers zien geen knop Update: zodra een nieuwe versie geïnstalleerd is, meldt een <b>gele balk</b> bovenaan dat, met een knop <b>Reload</b>. Het tabblad LogLink meldt ook wanneer er een nieuwere CC User Web Link voor de pc is.</p>
 <p><b>Lijsten</b>: de server downloadt elke nacht cty.dat (landen) en de lijsten van LoTW- en eQSL-gebruikers, en elke week de lijst van DX-clusters (dxcluster.info) — u hoeft niets te doen.
 Is een lijst ouder dan 3 dagen, dan wordt de teller rood in Settings &gt; Updater, wordt het menu Help rood (<b>Help (lists)</b>) en vermeldt Help &gt; Update welk commando u op de VPS moet uitvoeren.
 Is het adres van een van <i>uw</i> nodes gewijzigd in de nieuwe lijst, dan toont Config &gt; Node Connections dat met <b>Apply</b> / <b>Ignore</b>.</p>
@@ -1118,6 +1130,7 @@ Die Kapitel über DX-Spots, Cluster-Filter und Node-Einstellungen gelten auch hi
 
 <h3>6. Updates und Listen</h3>
 <p><b>Help &gt; Update</b>: <b>Check</b> vergleicht Ihre Version mit der zuletzt veröffentlichten; <b>Update</b> lässt den Server sie installieren, danach lädt die Seite von selbst neu. Ihre Einstellungen, Ihr Logbuch und die gespeicherten Spots bleiben unberührt (sie liegen im Browser).</p>
+<p><b>Nur für den Sysop</b>: Die Schaltfläche <b>Update</b> erscheint erst, nachdem der Sysop den Schlüssel des Servers einmal in Help &gt; Update &gt; <b>Sysop</b> eingegeben hat (auf dem Server: <code>cat /etc/ccuser/update.key</code>). Andere Benutzer sehen keine Schaltfläche Update: Ist eine neue Version installiert, meldet ein <b>gelber Balken</b> oben auf der Seite das, mit einer Schaltfläche <b>Reload</b>. Der Reiter LogLink meldet auch, wenn eine neuere CC User Web Link für den PC verfügbar ist.</p>
 <p><b>Listen</b>: der Server lädt jede Nacht cty.dat (Länder) und die Listen der LoTW- und eQSL-Nutzer herunter, und jede Woche die Liste der DX-Cluster (dxcluster.info) — Sie müssen nichts tun.
 Ist eine Liste älter als 3 Tage, wird ihr Zähler in Settings &gt; Updater rot, das Menü Help wird rot (<b>Help (lists)</b>) und Help &gt; Update nennt den Befehl, der auf dem VPS auszuführen ist.
 Hat sich die Adresse eines <i>Ihrer</i> Nodes in der neuen Liste geändert, zeigt Config &gt; Node Connections das mit <b>Apply</b> / <b>Ignore</b>.</p>
@@ -1201,7 +1214,7 @@ function utcHHMM(d) { d = d || new Date(); return String(d.getUTCHours()).padSta
 function listParse(s) { return String(s || '').toUpperCase().split(/[\s,;]+/).map(x => x.trim()).filter(Boolean); }
 
 /* ======================= Réglages ======================= */
-const VERSION = '3.19';
+const VERSION = '3.20';
 const DEFAULTS = {
   conLines: 6, mycall: 'ON6DP', loc: 'JO20', nodeCalls: { 'OP0P': 'ON6DP-7', 'VE7CC-1': 'ON6DP-8', 'ON0DXC': 'ON6DP-9' }, autoNodes: [], cmdNode: 'OP0P',
   rig: 'FTDX101MP', baud: 'auto', civ: '', rts: true, autoCat: false,
@@ -2209,10 +2222,12 @@ function drawLlSent() {
   const tb = $('ll_sent'); if (!tb) return;
   tb.innerHTML = llSent.map(x => '<tr><td>' + esc(x.t) + 'Z</td><td><b>' + esc(x.call) + '</b></td><td class="r">' + (+x.freq).toFixed(1) + '</td><td>' + esc(x.mode) + '</td><td>' + esc(x.grid) + '</td><td>' + esc(x.cq) + '</td><td>' + esc(x.itu) + '</td><td>' + (x.ok ? '<span class="ok">sent</span>' : '<span class="err">not sent</span>') + '</td></tr>').join('');
 }
+const LINK_LATEST = '1.6';   // version de pc/ccuser-link.pyw livrée avec cette page
 function drawLoglink() {
   const st = $('ll_state'), ok = !!llInfo;
+  const llOld = ok && String(llInfo.version || '0').localeCompare(LINK_LATEST, undefined, { numeric: true }) < 0;
   st.className = 'llstate ' + (ok ? 'ok' : 'bad');
-  st.innerHTML = ok ? '● CC User Web Link ' + esc(llInfo.version) + ' is running on this PC — UDP to <b>' + esc((llInfo.targets || []).join(', ')) + '</b>' + (llInfo.cluster_port ? ', local cluster 127.0.0.1:' + llInfo.cluster_port + ' (' + (llInfo.cluster_clients || 0) + ' connected)' : '') + (S.link.on ? ' — spots are sent on each frequency click' : ' — <span class="err">sending is off (step 3)</span>')
+  st.innerHTML = ok ? '● CC User Web Link ' + esc(llInfo.version) + ' is running on this PC — UDP to <b>' + esc((llInfo.targets || []).join(', ')) + '</b>' + (llInfo.cluster_port ? ', local cluster 127.0.0.1:' + llInfo.cluster_port + ' (' + (llInfo.cluster_clients || 0) + ' connected)' : '') + (S.link.on ? ' — spots are sent on each frequency click' : ' — <span class="err">sending is off (step 3)</span>') + (llOld ? '<br><span class="err">Version ' + LINK_LATEST + ' is available: download <a href="pc/ccuser-link.pyw" download>ccuser-link.pyw</a> again, double-click it and click Install / update.</span>' : '')
                     : '● CC User Web Link is not running on this PC — do step 1 (or double-click ccuser-link.pyw > Install / update)';
   $('ll_s1').querySelector('.llok').textContent = ok ? '✓ installed and running' : '';
   $('ll_s3').querySelector('.llok').textContent = S.link.on ? '✓ on' : '';
@@ -3629,6 +3644,7 @@ for (const b of document.querySelectorAll('.mbtn')) b.addEventListener('click', 
 document.addEventListener('click', ev => { if (!ev.target.closest('.menu')) closeMenus(); });
 const VERSION_DATE = '30 December 2026';
 const REVISIONS = [
+  ['3.20','30-12-2026','A yellow bar at the top tells every user when a new version has been installed on the server, with a Reload button (checked every 10 minutes and when you come back to the tab). Only the sysop can start a server update: Help > Update > Sysop, enter the key of the server (cat /etc/ccuser/update.key) once. Help shows red for a new version only for the sysop. The LogLink tab tells when a newer CC User Web Link is available.'],
   ['3.19','30-12-2026','Mode buttons in the right-hand panel: SSB, CW, FT8, FT4, FT2 and RTTY (in place of CW / PH / DIG), bolder. Click: show / hide that mode. Double-click: that mode only (all other modes hidden), double-click again: all modes. The mode is the one of the Mode column; FT2 spots are recognised from the comment. With single clicks, spots of other modes (PSK, JS8...) stay visible.'],
   ['3.18','30-12-2026','CW / PH / DIG buttons are easier to read: green = mode shown, grey and crossed out = mode hidden, with a tooltip. The right-hand panel no longer cuts off the DIG button when its scroll bar appears.'],
   ['3.17', '16-12-2026', 'DX news: the bar now scrolls also when the animations are turned off in Windows (it still stops under the mouse). The list is read every 3 hours on the server and every hour by the page.'],
@@ -3719,16 +3735,50 @@ async function checkUpdate(verbose) {
     finishing = !newer && !siteOk;
     $('upd_go').disabled = !newer && siteOk;
     $('upd_go').textContent = newer ? 'Update to version ' + v.version : finishing ? 'Finish the update' : 'Up to date';
-    if (finishing) el.innerHTML += '<br><span class="err">The server part of version ' + VERSION + ' is not installed yet (DX news): click the button below once.</span>';
+    if (finishing && S.updKey) el.innerHTML += '<br><span class="err">The server part of version ' + VERSION + ' is not installed yet (DX news): click the button below once.</span>';
   } catch (e) { el.textContent = 'Cannot check for updates (' + e.message + ').'; $('upd_go').disabled = false; $('upd_go').textContent = 'Update anyway'; }
 }
+/* --- Sysop : seule la clé du serveur permet de lancer la mise à jour --- */
+function drawSysop() {
+  const sys = !!S.updKey;
+  $('upd_go').hidden = !sys; $('upd_user').hidden = sys;
+  $('upd_keystate').textContent = sys ? '✓ key saved: you can update the server' : '';
+  $('upd_keystate').className = sys ? 'ok' : 'muted';
+  if (sys) $('upd_sysop').open = false;
+}
+$('upd_keysave').addEventListener('click', async () => {
+  const k = $('upd_key').value.trim(); if (!k) return;
+  $('upd_keystate').textContent = 'Checking…'; $('upd_keystate').className = 'muted';
+  try {
+    const r = await fetch('/ccws-update?check=1', { method: 'POST', headers: { 'X-Update-Key': k } });
+    if (r.ok) { S.updKey = k; saveS(); $('upd_key').value = ''; drawSysop(); checkUpdate(true); return; }
+    $('upd_keystate').textContent = r.status === 403 ? 'Wrong key' : 'Server: ' + (await r.text() || r.status);
+  } catch (e) { $('upd_keystate').textContent = 'Cannot reach the server: ' + e.message; }
+  $('upd_keystate').className = 'err';
+});
+$('upd_keyforget').addEventListener('click', () => { S.updKey = ''; saveS(); updAvail = false; flagHelp(); drawSysop(); });
+/* --- Bandeau : une nouvelle version est installée sur le serveur (pour tous les utilisateurs) --- */
+let newverHidden = '';
+async function checkServerVersion() {
+  try {
+    const v = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
+    if (!v || !v.version || String(v.version).localeCompare(VERSION, undefined, { numeric: true }) <= 0 || newverHidden === v.version) return;
+    $('newver_t').textContent = 'CC User Web ' + v.version + ' is installed' + (v.notes ? ' — ' + v.notes : '') + ' Click Reload to use it.';
+    $('newver').hidden = false; $('newver').dataset.v = v.version;
+  } catch (e) { }
+}
+$('newver_go').addEventListener('click', () => location.reload());
+$('newver_x').addEventListener('click', () => { newverHidden = $('newver').dataset.v || ''; $('newver').hidden = true; });
+setInterval(checkServerVersion, 10 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkServerVersion(); });
 async function doUpdate() {
   if (!confirm('Install the latest version of CC User Web on the server?')) return;
   $('upd_state').textContent = 'Update requested from the server…';
   const asked = Date.now() - 1500;
   try {
-    const r = await fetch('/ccws-update', { method: 'POST' });
+    const r = await fetch('/ccws-update', { method: 'POST', headers: { 'X-Update-Key': S.updKey || '' } });
     const t = await r.text();
+    if (r.status === 403) { S.updKey = ''; saveS(); drawSysop(); }
     if (!r.ok) throw new Error(t || 'HTTP ' + r.status);
     $('upd_state').textContent = 'Update in progress on the server, the page will reload…';
     let tries = 0;
@@ -3827,7 +3877,7 @@ if (!('serial' in navigator)) {   // Firefox, Safari : pas de Web Serial
   $('nobrowser_x').addEventListener('click', () => { $('nobrowser').hidden = true; try { sessionStorage.setItem('nobrowser', 'x'); } catch (e) {} });
 }
 applyS(); drawWebButtons(); drawQslLegend(); drawNodes(); renderBands();
-if (S.set.checkUpd) setTimeout(() => checkUpdate(false).then(() => { updAvail = !$('upd_go').disabled && /Update to version|Finish the update/.test($('upd_go').textContent); flagHelp(); }), 4000); updateVfoDisplay(); refreshWorkedStat(); drawTabBadges(); drawUpdater(); drawCountryGrid(); drawStateGrid();
+if (S.set.checkUpd) setTimeout(() => checkUpdate(false).then(() => { updAvail = !!S.updKey && !$('upd_go').disabled && /Update to version|Finish the update/.test($('upd_go').textContent); flagHelp(); }), 4000); updateVfoDisplay(); refreshWorkedStat(); drawTabBadges(); drawUpdater(); drawSysop(); drawCountryGrid(); drawStateGrid();
 loadLists().then(() => { if (S.slog.load) reloadSpots(S.slog.hours); });
 if (!('serial' in navigator)) catMsg('Web Serial not available: Chrome, Edge, Opera or Brave', 'err');
 for (const n of S.nodes) if (n.on && conns[n.id]) conns[n.id].connect();

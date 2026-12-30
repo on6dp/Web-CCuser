@@ -12,6 +12,7 @@ Seuls les noeuds de la liste NODES ci-dessous sont joignables (pas de
 relais ouvert vers n'importe quelle adresse).
 """
 import asyncio
+import hmac
 import base64
 import ipaddress
 import json
@@ -37,6 +38,8 @@ NODES = {
 # port telnet de cluster (23 ou 1024-65535), jamais une adresse privee ou locale.
 ALLOW_CUSTOM = os.environ.get("CCWS_ALLOW_CUSTOM", "1") == "1"
 UPDATE_FLAG = os.environ.get("CCWS_UPDATE_FLAG", "/run/ccuser/update-request")
+# Cle du sysop pour lancer la mise a jour depuis la page (creee par cc-ws-bridge.service au demarrage)
+UPDATE_KEY_FILE = os.environ.get("CCWS_UPDATE_KEY_FILE", "/etc/ccuser/update.key")
 _last_update = 0.0
 # Pour les tests locaux : CCWS_EXTRA_NODE="TEST=127.0.0.1:7300,AUTRE=127.0.0.1:7301"
 for _item in filter(None, os.environ.get("CCWS_EXTRA_NODE", "").split(",")):
@@ -161,11 +164,33 @@ async def check_custom(host, port):
     return (host, port)
 
 
-async def handle_update(method, writer):
-    """La page demande une mise a jour : on depose un fichier que systemd (ccuser-update.path) surveille."""
+def update_key_ok(given):
+    """Vrai si la cle envoyee par la page est celle du sysop (fichier UPDATE_KEY_FILE)."""
+    try:
+        with open(UPDATE_KEY_FILE) as f:
+            want = f.read().strip()
+    except OSError:
+        return None   # pas de cle sur le serveur
+    return bool(want) and hmac.compare_digest(want.encode(), (given or "").strip().encode())
+
+
+async def handle_update(method, writer, headers=None, query=""):
+    """La page demande une mise a jour : on depose un fichier que systemd (ccuser-update.path) surveille.
+    Reserve au sysop : en-tete X-Update-Key = contenu de /etc/ccuser/update.key."""
     global _last_update
     if method != "POST":
         await http_reply(writer, "405 Method Not Allowed", "POST attendu")
+        return
+    ok = update_key_ok((headers or {}).get("x-update-key", ""))
+    if ok is None:
+        await http_reply(writer, "503 Service Unavailable", "No sysop key on the server (/etc/ccuser/update.key).")
+        return
+    if not ok:
+        log.info("mise a jour refusee : cle sysop absente ou fausse")
+        await http_reply(writer, "403 Forbidden", "Wrong or missing sysop key.")
+        return
+    if "check=1" in (query or ""):
+        await http_reply(writer, "200 OK", json.dumps({"ok": True}), "application/json")
         return
     if time.time() - _last_update < 120:
         await http_reply(writer, "429 Too Many Requests", "Mise a jour deja demandee, patientez 2 minutes.")
@@ -204,7 +229,7 @@ async def handle(reader, writer):
     key = headers.get("sec-websocket-key")
     path = urllib.parse.urlsplit(target).path
     if path.startswith("/ccws-update"):
-        await handle_update(method, writer)
+        await handle_update(method, writer, headers, urllib.parse.urlsplit(target).query)
         return
     if method != "GET" or headers.get("upgrade", "").lower() != "websocket" or not key:
         await http_reply(writer, "400 Bad Request", "")

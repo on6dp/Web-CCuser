@@ -4,6 +4,8 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
+# Cle du sysop pour la mise a jour depuis la page : creee une seule fois (en root, prefixe +)
+ExecStartPre=+/bin/sh -c 'mkdir -p /etc/ccuser; [ -s /etc/ccuser/update.key ] || { head -c 64 /dev/urandom | base64 | tr -dc A-Za-z0-9 | head -c 24 > /etc/ccuser/update.key; chmod 644 /etc/ccuser/update.key; }'
 ExecStart=/usr/bin/python3 /opt/ccuser/cc-ws-bridge.py
 Restart=always
 RestartSec=5
