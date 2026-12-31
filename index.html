@@ -73,6 +73,9 @@ tr.sel td { background-image: linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.08));
 tr.st-ATNO td { background-color: #ff9d9d; }
 tr.st-BAND td { background-color: #ffcf7a; }
 tr.st-MODE td { background-color: #fff07a; }
+tr.st-UNCONF td { background-color: #ffb8e0; }
+tr.st-CHAL td { background-color: #d4c4ff; }
+tr.st-GRID td { background-color: #a8dcff; }
 tr.st-WATCH td { background-color: #a9efa9; }
 
 #side { width: calc(var(--fs) * 8); overflow-x: hidden; scrollbar-gutter: stable; display: flex; flex-direction: column; gap: 5px; font-size: calc(var(--fs) * 0.58); overflow-y: auto; }
@@ -562,14 +565,18 @@ table.spots thead tr.frow button { padding: 0 6px; font-size: calc(var(--fs) * 0
 <!-- ============ Alarmes ============ -->
 <section class="pane" id="p-alarm"><div class="cols">
   <div class="scroll">
-    <h4 style="margin-top:0">My log (countries already worked)</h4>
-    <p class="note">Import an ADIF export from Swisslog (or other). QSOs saved in the Log tab are added to it.</p>
+    <h4 style="margin-top:0">My log (countries worked / confirmed)</h4>
+    <p class="note">Import an ADIF export from Swisslog, SWISSLOG Web (or other), with its QSL fields: LoTW (LOTW_QSL_RCVD) and paper QSL (QSL_RCVD) confirmations are read too, and the grids (GRIDSQUARE, VUCC_GRIDS). QSOs saved in the Log tab are added to it.</p>
     <div class="bar"><input type="file" id="al_file" accept=".adi,.adif,.txt"> <label class="chk"><input type="checkbox" id="al_replace" checked> replace the previous import</label></div>
     <p id="al_stat" class="note">—</p>
     <h4>Alarm on</h4>
     <label class="chk"><input type="checkbox" id="al_new"> new country (never worked)</label><br>
     <label class="chk"><input type="checkbox" id="al_band"> new country on this band</label><br>
-    <label class="chk"><input type="checkbox" id="al_mode"> new country in this mode (CW / phone / digital)</label>
+    <label class="chk"><input type="checkbox" id="al_mode"> new country in this mode (CW / phone / digital)</label><br>
+    <label class="chk"><input type="checkbox" id="al_unconf"> country worked but not confirmed yet</label><br>
+    <label class="chk"><input type="checkbox" id="al_chal"> DXCC Challenge: country not confirmed on this band (160 – 6 m)</label><br>
+    <label class="chk"><input type="checkbox" id="al_grid"> VHF grid not confirmed on this band (6 m and up: FFMA / VUCC)</label><br>
+    <label class="chk"><input type="checkbox" id="al_card"> a paper QSL counts as confirmed (otherwise LoTW only)</label>
     <h4>Alarm Setup — Green Frequency Ranges Generate Alarm</h4>
     <p class="note">No box checked = all frequencies. Pass: alarm only in the checked ranges; Reject: never in the checked ranges.</p>
     <table class="bm" id="al_ranges"></table>
@@ -585,9 +592,10 @@ table.spots thead tr.frow button { padding: 0 6px; font-size: calc(var(--fs) * 0
     <h4>Signal</h4>
     <label class="chk"><input type="checkbox" id="al_sound"> Sound</label>
     <label class="chk"><input type="checkbox" id="al_notify"> Windows notification</label>
+    <label class="chk"><input type="checkbox" id="al_voice"> Voice (says the callsign)</label>
     <label class="chk"><input type="checkbox" id="al_auto"> Auto Open (Alarms tab)</label>
-    <p><button id="al_save">Save</button> <button id="al_test">Sound ?</button></p>
-    <p class="legend note"><span style="background:#ff9d9d">new country</span><span style="background:#ffcf7a">new band</span><span style="background:#fff07a">new mode</span><span style="background:#a9efa9">watch</span></p>
+    <p><button id="al_save">Save</button> <button id="al_test">Sound ?</button> <button id="al_vtest">Voice ?</button></p>
+    <p class="legend note"><span style="background:#ff9d9d">new country</span><span style="background:#ffcf7a">new band</span><span style="background:#fff07a">new mode</span><span style="background:#ffb8e0">not confirmed</span><span style="background:#d4c4ff">Challenge</span><span style="background:#a8dcff">grid</span><span style="background:#a9efa9">watch</span></p>
   </div>
   <div class="scroll">
     <div class="bar"><b>Latest alarms</b> <button id="al_clear">Clear</button></div>
@@ -821,7 +829,7 @@ Its chapters on DX spots, cluster filters and node settings apply here too; the 
   <li><b>Sorting</b>: click a column title; click again for reverse order, a third time for arrival order. <b>Shift+click</b> on another title adds a secondary sort.</li>
   <li><b>Column width</b>: drag the right edge of a column title; double-click that edge for the default width. Help &gt; Find/Reset Forms resets all widths.</li>
   <li><b>Column filters</b> (the boxes under the titles, the grey text shows the possible range): Freq <code>7000-7300</code>, CQ <code>14-16</code>, St <code>MA,NY</code>, DxQTH <code>-K,-DL</code> to exclude, comment <code>FT8</code>. ✕ clears them.</li>
-  <li>Marks before the callsign: <b>+</b> LoTW, <b>-</b> eQSL, <b>=</b> both. Background colour: red = new country, orange = new band, yellow = new mode, green = watched callsign (Alarms tab).</li>
+  <li>Marks before the callsign: <b>+</b> LoTW, <b>-</b> eQSL, <b>=</b> both. Background colour: red = new country, orange = new band, yellow = new mode, pink = country worked but not confirmed, purple = DXCC Challenge band slot not confirmed, blue = VHF grid not confirmed (FFMA / VUCC), green = watched callsign (Alarms tab).</li>
   <li>Right panel: <b>DX</b> and <b>Skimmer</b> boxes, <b>Lock</b> (freezes the list), bands (click = this band only, Ctrl+click = add a band, ALL = all bands) with the spots shown / received, <b>Alarm</b> (mutes the sound), WWV values, and a box to check whether a callsign uses <b>LoTW / eQSL</b>.</li>
   <li><b>Text size</b>: A− / A+ at the bottom left; when the window is too narrow, the text gets smaller automatically (Config &gt; Colors / Fonts).</li>
 </ul>
@@ -833,7 +841,7 @@ Its chapters on DX spots, cluster filters and node settings apply here too; the 
   <li><b>Bands</b>: the node's band / mode filter (Reject or Pass), and Missed Spots (latest spots requested on connection).</li>
   <li><b>Users</b>: Talk, Sysop, Skimmers, All Users, Nodes, Locals +, Locals. Click a callsign: its station sheet below the list (X closes it). <b>Talk</b> opens the talk panel: <b>Alt+click</b> callsigns to add them, type the message, Enter; Clear Calls / Clear Talk. On the right, Local Logins (Node, Clear, &gt;Time).</li>
   <li><b>WWV</b>: WWV / WCY history (red if K ≥ 4). <b>Login</b>: welcome message of each node. <b>Ann</b>: announcements and «BoB» spots. <b>Mail</b>: the node's DX bulletins. <b>Talk</b>: all talk messages.</li>
-  <li><b>Alarms</b>: import of your ADIF log (Swisslog) for new countries / bands / modes, frequency ranges, callsigns or states to watch, sound and notification.</li>
+  <li><b>Alarms</b>: import of your ADIF log (Swisslog, SWISSLOG Web…) for new countries / bands / modes; with the QSL fields of the file (LoTW and paper QSL), also the countries not confirmed yet, the DXCC Challenge band slots (160 – 6 m) and the VHF grids (FFMA / VUCC); frequency ranges, callsigns or states to watch, sound, notification and voice (the page says the callsign).</li>
   <li><b>Log</b>: quick logbook filled from the selected spot and the TRX; ADIF export to import into Swisslog.</li>
   <li><b>LogLink</b>: link with your logging program (chapter 7).</li>
   <li><b>Config</b>: page settings (see the Configuration menu).</li>
@@ -913,7 +921,7 @@ Ses chapitres sur les spots, les filtres du cluster et les réglages du nœud va
   <li><b>Tri</b> : clic sur un titre de colonne ; re-clic = ordre inverse, troisième clic = ordre d'arrivée. <b>Shift+clic</b> sur un autre titre ajoute un tri secondaire.</li>
   <li><b>Largeur des colonnes</b> : tirez le bord droit du titre ; double-clic sur ce bord = largeur par défaut. Help &gt; Find/Reset Forms remet toutes les largeurs.</li>
   <li><b>Filtres par colonne</b> (les cases sous les titres, le texte gris donne la plage possible) : Freq <code>7000-7300</code>, CQ <code>14-16</code>, St <code>MA,NY</code>, DxQTH <code>-K,-DL</code> pour exclure, commentaire <code>FT8</code>. ✕ les efface.</li>
-  <li>Signes devant l'indicatif : <b>+</b> LoTW, <b>-</b> eQSL, <b>=</b> les deux. Couleur de fond : rouge = nouveau pays, orange = nouvelle bande, jaune = nouveau mode, vert = indicatif surveillé (onglet Alarms).</li>
+  <li>Signes devant l'indicatif : <b>+</b> LoTW, <b>-</b> eQSL, <b>=</b> les deux. Couleur de fond : rouge = nouveau pays, orange = nouvelle bande, jaune = nouveau mode, rose = pays contacté mais pas confirmé, mauve = case DXCC Challenge pas confirmée sur cette bande, bleu = locator VHF pas confirmé (FFMA / VUCC), vert = indicatif surveillé (onglet Alarms).</li>
   <li>Panneau de droite : cases <b>DX</b> et <b>Skimmer</b>, <b>Lock</b> (fige la liste), bandes (clic = cette bande seule, Ctrl+clic = ajouter une bande, ALL = toutes) avec les spots affichés / reçus, <b>Alarm</b> (coupe le son), valeurs WWV, et une case pour vérifier si un indicatif utilise <b>LoTW / eQSL</b>.</li>
   <li><b>Taille du texte</b> : A− / A+ en bas à gauche ; si la fenêtre est trop étroite, le texte se réduit tout seul (Config &gt; Colors / Fonts).</li>
 </ul>
@@ -925,7 +933,7 @@ Ses chapitres sur les spots, les filtres du cluster et les réglages du nœud va
   <li><b>Bands</b> : filtre bandes / modes du nœud (Reject ou Pass), et Missed Spots (derniers spots demandés à la connexion).</li>
   <li><b>Users</b> : Talk, Sysop, Skimmers, All Users, Nodes, Locals +, Locals. Clic sur un indicatif : sa fiche sous la liste (X pour la fermer). <b>Talk</b> ouvre le panneau de conversation : <b>Alt+clic</b> sur les indicatifs pour les ajouter, tapez le message, Entrée ; Clear Calls / Clear Talk. À droite, Local Logins (Node, Clear, &gt;Time).</li>
   <li><b>WWV</b> : historique WWV / WCY (rouge si K ≥ 4). <b>Login</b> : message d'accueil de chaque nœud. <b>Ann</b> : annonces et spots « BoB ». <b>Mail</b> : bulletins DX du nœud. <b>Talk</b> : tous les messages talk.</li>
-  <li><b>Alarms</b> : import de votre log ADIF (Swisslog) pour les nouveaux pays / bandes / modes, plages de fréquences, indicatifs ou états à surveiller, son et notification.</li>
+  <li><b>Alarms</b> : import de votre log ADIF (Swisslog, SWISSLOG Web…) pour les nouveaux pays / bandes / modes ; avec les champs QSL du fichier (LoTW et carte QSL), aussi les pays pas encore confirmés, les cases DXCC Challenge (160 – 6 m) et les locators VHF (FFMA / VUCC) ; plages de fréquences, indicatifs ou états à surveiller, son, notification et voix (la page annonce l'indicatif).</li>
   <li><b>Log</b> : petit carnet rempli depuis le spot choisi et le TRX ; export ADIF à importer dans Swisslog.</li>
   <li><b>LogLink</b> : liaison avec votre logiciel de log (chapitre 7).</li>
   <li><b>Config</b> : réglages de la page (voir le menu Configuration).</li>
@@ -1005,7 +1013,7 @@ De hoofdstukken over DX-spots, clusterfilters en node-instellingen gelden ook hi
   <li><b>Sorteren</b>: klik op een kolomtitel; nogmaals klikken voor omgekeerde volgorde, een derde keer voor de volgorde van aankomst. <b>Shift+klik</b> op een andere titel voegt een tweede sortering toe.</li>
   <li><b>Kolombreedte</b>: sleep de rechterrand van een kolomtitel; dubbelklik op die rand voor de standaardbreedte. Help &gt; Find/Reset Forms zet alle breedtes terug.</li>
   <li><b>Kolomfilters</b> (de vakjes onder de titels, de grijze tekst toont het mogelijke bereik): Freq <code>7000-7300</code>, CQ <code>14-16</code>, St <code>MA,NY</code>, DxQTH <code>-K,-DL</code> om uit te sluiten, commentaar <code>FT8</code>. ✕ wist ze.</li>
-  <li>Tekens vóór de roepnaam: <b>+</b> LoTW, <b>-</b> eQSL, <b>=</b> beide. Achtergrondkleur: rood = nieuw land, oranje = nieuwe band, geel = nieuwe mode, groen = gevolgde roepnaam (tabblad Alarms).</li>
+  <li>Tekens vóór de roepnaam: <b>+</b> LoTW, <b>-</b> eQSL, <b>=</b> beide. Achtergrondkleur: rood = nieuw land, oranje = nieuwe band, geel = nieuwe mode, roze = land gewerkt maar niet bevestigd, paars = DXCC Challenge-vak niet bevestigd op deze band, blauw = VHF-locator niet bevestigd (FFMA / VUCC), groen = gevolgde roepnaam (tabblad Alarms).</li>
   <li>Rechterpaneel: vakjes <b>DX</b> en <b>Skimmer</b>, <b>Lock</b> (bevriest de lijst), banden (klik = alleen deze band, Ctrl+klik = band toevoegen, ALL = alle banden) met de getoonde / ontvangen spots, <b>Alarm</b> (zet het geluid uit), WWV-waarden, en een vakje om na te gaan of een roepnaam <b>LoTW / eQSL</b> gebruikt.</li>
   <li><b>Tekstgrootte</b>: A− / A+ linksonder; als het venster te smal is, wordt de tekst automatisch kleiner (Config &gt; Colors / Fonts).</li>
 </ul>
@@ -1017,7 +1025,7 @@ De hoofdstukken over DX-spots, clusterfilters en node-instellingen gelden ook hi
   <li><b>Bands</b>: het band- / modefilter van de node (Reject of Pass), en Missed Spots (laatste spots die bij het verbinden worden opgevraagd).</li>
   <li><b>Users</b>: Talk, Sysop, Skimmers, All Users, Nodes, Locals +, Locals. Klik op een roepnaam: de stationsfiche onder de lijst (X sluit ze). <b>Talk</b> opent het gesprekspaneel: <b>Alt+klik</b> op roepnamen om ze toe te voegen, typ het bericht, Enter; Clear Calls / Clear Talk. Rechts: Local Logins (Node, Clear, &gt;Time).</li>
   <li><b>WWV</b>: geschiedenis van WWV / WCY (rood als K ≥ 4). <b>Login</b>: welkomstbericht van elke node. <b>Ann</b>: aankondigingen en «BoB»-spots. <b>Mail</b>: de DX-bulletins van de node. <b>Talk</b>: alle talk-berichten.</li>
-  <li><b>Alarms</b>: import van uw ADIF-log (Swisslog) voor nieuwe landen / banden / modes, frequentiebereiken, te volgen roepnamen of staten, geluid en melding.</li>
+  <li><b>Alarms</b>: import van uw ADIF-log (Swisslog, SWISSLOG Web…) voor nieuwe landen / banden / modes; met de QSL-velden van het bestand (LoTW en papieren QSL) ook de nog niet bevestigde landen, de DXCC Challenge-vakken (160 – 6 m) en de VHF-locators (FFMA / VUCC); frequentiebereiken, te volgen roepnamen of staten, geluid, melding en stem (de pagina zegt de roepnaam).</li>
   <li><b>Log</b>: eenvoudig logboek, ingevuld vanuit de geselecteerde spot en de TRX; ADIF-export om in Swisslog in te lezen.</li>
   <li><b>LogLink</b>: koppeling met uw logprogramma (hoofdstuk 7).</li>
   <li><b>Config</b>: instellingen van de pagina (zie het menu Configuration).</li>
@@ -1097,7 +1105,7 @@ Die Kapitel über DX-Spots, Cluster-Filter und Node-Einstellungen gelten auch hi
   <li><b>Sortieren</b>: Klick auf einen Spaltentitel; erneuter Klick für umgekehrte Reihenfolge, ein dritter für die Reihenfolge des Eingangs. <b>Umschalt+Klick</b> auf einen anderen Titel fügt eine zweite Sortierung hinzu.</li>
   <li><b>Spaltenbreite</b>: den rechten Rand eines Spaltentitels ziehen; Doppelklick auf diesen Rand ergibt die Standardbreite. Help &gt; Find/Reset Forms setzt alle Breiten zurück.</li>
   <li><b>Spaltenfilter</b> (die Felder unter den Titeln, der graue Text zeigt den möglichen Bereich): Freq <code>7000-7300</code>, CQ <code>14-16</code>, St <code>MA,NY</code>, DxQTH <code>-K,-DL</code> zum Ausschließen, Kommentar <code>FT8</code>. ✕ löscht sie.</li>
-  <li>Zeichen vor dem Rufzeichen: <b>+</b> LoTW, <b>-</b> eQSL, <b>=</b> beide. Hintergrundfarbe: rot = neues Land, orange = neues Band, gelb = neue Betriebsart, grün = beobachtetes Rufzeichen (Registerkarte Alarms).</li>
+  <li>Zeichen vor dem Rufzeichen: <b>+</b> LoTW, <b>-</b> eQSL, <b>=</b> beide. Hintergrundfarbe: rot = neues Land, orange = neues Band, gelb = neue Betriebsart, rosa = Land gearbeitet, aber nicht bestätigt, violett = DXCC-Challenge-Feld auf diesem Band nicht bestätigt, blau = VHF-Locator nicht bestätigt (FFMA / VUCC), grün = beobachtetes Rufzeichen (Registerkarte Alarms).</li>
   <li>Rechte Leiste: Felder <b>DX</b> und <b>Skimmer</b>, <b>Lock</b> (friert die Liste ein), Bänder (Klick = nur dieses Band, Strg+Klick = Band hinzufügen, ALL = alle Bänder) mit den angezeigten / empfangenen Spots, <b>Alarm</b> (schaltet den Ton aus), WWV-Werte, und ein Feld zur Prüfung, ob ein Rufzeichen <b>LoTW / eQSL</b> nutzt.</li>
   <li><b>Schriftgröße</b>: A− / A+ unten links; ist das Fenster zu schmal, wird die Schrift automatisch kleiner (Config &gt; Colors / Fonts).</li>
 </ul>
@@ -1109,7 +1117,7 @@ Die Kapitel über DX-Spots, Cluster-Filter und Node-Einstellungen gelten auch hi
   <li><b>Bands</b>: der Band- / Betriebsart-Filter des Nodes (Reject oder Pass), und Missed Spots (letzte Spots, die beim Verbinden abgefragt werden).</li>
   <li><b>Users</b>: Talk, Sysop, Skimmers, All Users, Nodes, Locals +, Locals. Klick auf ein Rufzeichen: sein Stationsblatt unter der Liste (X schließt es). <b>Talk</b> öffnet das Gesprächsfeld: <b>Alt+Klick</b> auf Rufzeichen fügt sie hinzu, Nachricht eingeben, Enter; Clear Calls / Clear Talk. Rechts: Local Logins (Node, Clear, &gt;Time).</li>
   <li><b>WWV</b>: Verlauf von WWV / WCY (rot bei K ≥ 4). <b>Login</b>: Begrüßungstext jedes Nodes. <b>Ann</b>: Ankündigungen und «BoB»-Spots. <b>Mail</b>: die DX-Bulletins des Nodes. <b>Talk</b>: alle Talk-Nachrichten.</li>
-  <li><b>Alarms</b>: Import Ihres ADIF-Logs (Swisslog) für neue Länder / Bänder / Betriebsarten, Frequenzbereiche, zu beobachtende Rufzeichen oder Bundesstaaten, Ton und Benachrichtigung.</li>
+  <li><b>Alarms</b>: Import Ihres ADIF-Logs (Swisslog, SWISSLOG Web…) für neue Länder / Bänder / Betriebsarten; mit den QSL-Feldern der Datei (LoTW und Papier-QSL) auch die noch nicht bestätigten Länder, die DXCC-Challenge-Felder (160 – 6 m) und die VHF-Locators (FFMA / VUCC); Frequenzbereiche, zu beobachtende Rufzeichen oder Bundesstaaten, Ton, Benachrichtigung und Sprache (die Seite sagt das Rufzeichen an).</li>
   <li><b>Log</b>: einfaches Logbuch, gefüllt aus dem gewählten Spot und dem TRX; ADIF-Export zum Einlesen in Swisslog.</li>
   <li><b>LogLink</b>: Verbindung mit Ihrem Logprogramm (Kapitel 7).</li>
   <li><b>Config</b>: Einstellungen der Seite (siehe Menü Configuration).</li>
@@ -1216,7 +1224,7 @@ function utcHHMM(d) { d = d || new Date(); return String(d.getUTCHours()).padSta
 function listParse(s) { return String(s || '').toUpperCase().split(/[\s,;]+/).map(x => x.trim()).filter(Boolean); }
 
 /* ======================= Réglages ======================= */
-const VERSION = '3.21';
+const VERSION = '3.22';
 const DEFAULTS = {
   conLines: 6, mycall: 'ON6DP', loc: 'JO20', nodeCalls: { 'OP0P': 'ON6DP-7', 'VE7CC-1': 'ON6DP-8', 'ON0DXC': 'ON6DP-9' }, autoNodes: [], cmdNode: 'OP0P',
   rig: 'FTDX101MP', baud: 'auto', civ: '', rts: true, autoCat: false,
@@ -1224,7 +1232,7 @@ const DEFAULTS = {
   init: 'set/ve7cc', initSpider: '',
   bandsOff: [], modesOff: [], mbOff: null, mbOnly: '', showdx: true, showskim: true,
   dxContOff: [], spContOff: [], cqOnly: '',
-  alNew: true, alBand: true, alMode: false, alWatch: '', alSound: true, alNotify: false,
+  alNew: true, alBand: true, alMode: false, alUnconf: true, alChal: false, alGrid: false, alCard: true, alVoice: false, alWatch: '', alSound: true, alNotify: false,
   disp: 'all', bobAnn: true, missedOn: true, missedN: 50,
   set: { checkUpd: true, autoLists: true, autoLotw: true, autoEqsl: true, lotwChk: true, eqslChk: true, talkTop: false, sun: true, nodeUpd: true, lotw: true, eqsl: true, onlyQsl: false, autoAlert: false, autoTalk: true, autoAsk: true, skimDupes: false, debug: false },
   bandColors: {}, lookup: 'https://www.qrz.com/db/{call}', reject: '',
@@ -1684,7 +1692,22 @@ function drawSun() {
 
 let worked = new Set(lsGet('ccuserweb.worked', []));
 let workedInfo = lsGet('ccuserweb.workedinfo', { qsos: 0, file: '' });
-function saveWorked() { if (!lsSet('ccuserweb.worked', [...worked])) hint('Browser storage full: the imported log will not be kept'); lsSet('ccuserweb.workedinfo', workedInfo); }
+let conf = new Set(lsGet('ccuserweb.conf', []));     // confirmations : « L|clé » (LoTW), « Q|clé » (carte QSL)
+let grids = new Set(lsGet('ccuserweb.grids', []));   // locators VHF : « W|bande|JO20 » contacté, « L|… » / « Q|… » confirmé
+const CHAL_BANDS = ['160', '80', '40', '30', '20', '17', '15', '12', '10', '6'];
+const VHF_BANDS = ['6', '4', '2', '70'];
+function saveWorked() {
+  if (!lsSet('ccuserweb.worked', [...worked]) || !lsSet('ccuserweb.conf', [...conf]) || !lsSet('ccuserweb.grids', [...grids])) hint('Browser storage full: the imported log will not be kept');
+  lsSet('ccuserweb.workedinfo', workedInfo);
+}
+function isConf(k) { return conf.has('L|' + k) || (S.alCard !== false && conf.has('Q|' + k)); }
+function gridConf(b, g) { return grids.has('L|' + b + '|' + g) || (S.alCard !== false && grids.has('Q|' + b + '|' + g)); }
+function addConf(src, ent, band, cat) {
+  if (!ent) return;
+  conf.add(src + '|' + ent); if (band) conf.add(src + '|' + ent + '|' + band);
+  if (cat) conf.add(src + '|' + ent + '|*|' + cat);
+}
+const QSL_YES = v => /^[YV]$/i.test(String(v || '').trim());
 function addWorked(ent, band, cat) {
   if (!ent) return;
   worked.add(ent); if (band) worked.add(ent + '|' + band);
@@ -1710,21 +1733,32 @@ function parseAdif(text) {
   return recs;
 }
 function refreshWorkedStat() {
-  const ents = [...worked].filter(k => !k.includes('|')).length;
-  $('al_stat').textContent = workedInfo.qsos ? workedInfo.qsos + ' QSOs imported' + (workedInfo.file ? ' (' + workedInfo.file + ')' : '') + ' — ' + ents + ' countries worked' + (cty.ok ? '' : ' — cty.dat missing, countries cannot be computed')
-    : (ents ? ents + ' countries worked' : 'No log imported.') + (cty.ok ? '' : ' — cty.dat missing');
+  const entl = [...worked].filter(k => !k.includes('|')), ents = entl.length;
+  const nConf = entl.filter(e => isConf(e)).length;
+  let chal = 0; for (const e of entl) for (const b of CHAL_BANDS) if (isConf(e + '|' + b)) chal++;
+  const conft = conf.size ? ', ' + nConf + ' confirmed — DXCC Challenge: ' + chal + ' band slots confirmed' : (ents ? ' (no QSL field in the file: no confirmation known)' : '');
+  $('al_stat').textContent = workedInfo.qsos ? workedInfo.qsos + ' QSOs imported' + (workedInfo.file ? ' (' + workedInfo.file + ')' : '') + ' — ' + ents + ' countries worked' + conft + (cty.ok ? '' : ' — cty.dat missing, countries cannot be computed')
+    : (ents ? ents + ' countries worked' + conft : 'No log imported.') + (cty.ok ? '' : ' — cty.dat missing');
 }
 $('al_file').addEventListener('change', async ev => {
   const f = ev.target.files[0]; if (!f) return;
   if (!cty.ok) { $('al_stat').textContent = 'cty.dat missing on the server: countries cannot be found (see README, ccuser-lists script).'; return; }
   const recs = parseAdif(await f.text());
-  if ($('al_replace').checked) { worked = new Set(); workedInfo = { qsos: 0, file: '' }; for (const q of qsoLog) logToWorked(q); }
+  if ($('al_replace').checked) { worked = new Set(); conf = new Set(); grids = new Set(); workedInfo = { qsos: 0, file: '' }; for (const q of qsoLog) logToWorked(q); }
   let n = 0;
   for (const r of recs) {
     const e = cty.resolve(r.CALL); if (!e) continue;
     let band = (r.BAND || '').toLowerCase().replace(/m$/, '').replace('cm', '');
     if (!band && r.FREQ) { const b = bandOf(parseFloat(r.FREQ) * 1000); band = b ? b[0] : ''; }
-    addWorked(e.pfx, band, adifModeCat(r.MODE)); n++;
+    const cat = adifModeCat(r.MODE);
+    addWorked(e.pfx, band, cat); n++;
+    const lotw = QSL_YES(r.LOTW_QSL_RCVD), card = QSL_YES(r.QSL_RCVD);
+    if (lotw) addConf('L', e.pfx, band, cat);
+    if (card) addConf('Q', e.pfx, band, cat);
+    if (VHF_BANDS.includes(band)) {
+      const gl = [String(r.GRIDSQUARE || '').slice(0, 4), ...String(r.VUCC_GRIDS || '').split(',')].map(g => g.trim().slice(0, 4).toUpperCase()).filter(g => /^[A-R]{2}\d\d$/.test(g));
+      for (const g of gl) { grids.add('W|' + band + '|' + g); if (lotw) grids.add('L|' + band + '|' + g); if (card) grids.add('Q|' + band + '|' + g); }
+    }
   }
   workedInfo = { qsos: workedInfo.qsos + n, file: f.name };
   saveWorked(); refreshWorkedStat();
@@ -1755,11 +1789,19 @@ function spotStatus(sp) {
     if (S.alNew && !worked.has(sp.ent)) return 'ATNO';
     if (S.alBand && b && !worked.has(sp.ent + '|' + b)) return 'BAND';
     if (S.alMode && sp.cat && !worked.has(sp.ent + '|*|' + sp.cat)) return 'MODE';
+    if (conf.size) {
+      if (S.alUnconf && !isConf(sp.ent)) return 'UNCONF';
+      if (S.alChal && CHAL_BANDS.includes(b) && !isConf(sp.ent + '|' + b)) return 'CHAL';
+    }
+  }
+  if (S.alGrid && worked.size && sp.band && VHF_BANDS.includes(sp.band[0])) {
+    const g = String(sp.grid || '').slice(0, 4).toUpperCase();
+    if (/^[A-R]{2}\d\d$/.test(g) && !gridConf(sp.band[0], g)) return 'GRID';
   }
   if (((S.alCalls || []).length || (S.alStates || []).length) && watchMatch(sp)) return 'WATCH';
   return '';
 }
-const ST_TXT = { ATNO: 'new country', BAND: 'new band', MODE: 'new mode', WATCH: 'watch' };
+const ST_TXT = { ATNO: 'new country', BAND: 'new band', MODE: 'new mode', UNCONF: 'not confirmed', CHAL: 'Challenge slot', GRID: 'new grid', WATCH: 'watch' };
 const recentAlarm = new Map();
 function raiseAlarm(sp) {
   const key = sp.dx + '|' + (sp.band ? sp.band[0] : '');
@@ -1773,9 +1815,26 @@ function raiseAlarm(sp) {
   hint('ALARM ' + txt);
   $('alarmbtn').textContent = 'Alarm (' + alarms.length + ')';
   if (S.alSound && soundOn) startSound();
+  if (S.alVoice && soundOn) speakSpot(sp);
   if (S.alNotify && 'Notification' in window && Notification.permission === 'granted') {
     try { new Notification('CC User Web', { body: txt, tag: key }); } catch (e) { }
   }
+}
+// annonce vocale : l'indicatif épelé, puis la raison et la bande (voix anglaise du navigateur)
+const SAY_ST = { ATNO: 'new country', BAND: 'new band', MODE: 'new mode', UNCONF: 'not confirmed', CHAL: 'challenge', GRID: 'new grid', WATCH: 'watch' };
+function sayCall(call) { return String(call || '').toUpperCase().split('').map(ch => ch === '/' ? 'stroke' : ch).join(' '); }
+function speak(text) {
+  if (!('speechSynthesis' in window)) { hint('This browser cannot speak'); return; }
+  try {
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.95;
+    const v = speechSynthesis.getVoices().find(x => /^en(-|_)/i.test(x.lang)); if (v) u.voice = v;
+    if (speechSynthesis.pending) speechSynthesis.cancel();   // pas de file d'attente sans fin
+    speechSynthesis.speak(u);
+  } catch (e) { }
+}
+function speakSpot(sp) {
+  const b = sp.band ? sp.band[0] : '';
+  speak(sayCall(sp.dx) + '. ' + (SAY_ST[sp.status] || '') + (b ? ', ' + (b === '70' ? '70 centimetres' : b + ' metres') : ''));
 }
 let audioCtx = null;
 function beep() {
@@ -1813,14 +1872,16 @@ $('al_list').addEventListener('click', ev => {
 });
 $('al_clear').addEventListener('click', () => { alarms = []; drawAlarms(); $('alarmbtn').textContent = 'Alarm'; clearSound(); });
 $('al_test').addEventListener('click', beep);
+$('al_vtest').addEventListener('click', () => speak(sayCall(S.mycall || 'CQ') + '. new country, 20 metres'));
 $('al_save').addEventListener('click', () => {
   S.set.autoAlert = $('al_auto').checked;
   S.alNew = $('al_new').checked; S.alBand = $('al_band').checked; S.alMode = $('al_mode').checked;
-  S.alSound = $('al_sound').checked; S.alNotify = $('al_notify').checked;
+  S.alUnconf = $('al_unconf').checked; S.alChal = $('al_chal').checked; S.alGrid = $('al_grid').checked; S.alCard = $('al_card').checked;
+  S.alSound = $('al_sound').checked; S.alNotify = $('al_notify').checked; S.alVoice = $('al_voice').checked;
   if (S.alNotify && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission();
   saveS();
   for (const sp of spots) sp.status = spotStatus(sp);
-  renderSoon(); hint('Alarms saved');
+  refreshWorkedStat(); renderSoon(); hint('Alarms saved');
 });
 
 /* ======================= Spots ======================= */
@@ -3644,8 +3705,9 @@ for (const b of document.querySelectorAll('.mbtn')) b.addEventListener('click', 
   closeMenus(); if (!was && m.querySelector('.mlist')) m.classList.add('open');
 });
 document.addEventListener('click', ev => { if (!ev.target.closest('.menu')) closeMenus(); });
-const VERSION_DATE = '30 December 2026';
+const VERSION_DATE = '31 December 2026';
 const REVISIONS = [
+  ['3.22','31-12-2026','Alarms tab: the imported ADIF log now also gives the confirmations (LoTW and paper QSL fields). New colours: pink = country worked but not confirmed, purple = DXCC Challenge band slot (160 – 6 m) not confirmed, blue = VHF grid not confirmed on that band (FFMA / VUCC). A paper QSL can count or not. Voice: the page says the callsign of an alarm spot.'],
   ['3.21','30-12-2026','Spot list: the column titles and the filter row stay fixed together at the top when you scroll; spots no longer show through between them, whatever the text size.'],
   ['3.20','30-12-2026','A yellow bar at the top tells every user when a new version has been installed on the server, with a Reload button (checked every 10 minutes and when you come back to the tab). Only the sysop can start a server update: Help > Update > Sysop, enter the key of the server (cat /etc/ccuser/update.key) once. Help shows red for a new version only for the sysop. The LogLink tab tells when a newer CC User Web Link is available.'],
   ['3.19','30-12-2026','Mode buttons in the right-hand panel: SSB, CW, FT8, FT4, FT2 and RTTY (in place of CW / PH / DIG), bolder. Click: show / hide that mode. Double-click: that mode only (all other modes hidden), double-click again: all modes. The mode is the one of the Mode column; FT2 spots are recognised from the comment. With single clicks, spots of other modes (PSK, JS8...) stay visible.'],
@@ -3869,7 +3931,8 @@ function applyS() {
   syncModeBtns(); myLL = userLL() || locToLL(S.loc); drawSun();
   document.title = 'CC User Web - ' + S.mycall;
   $('al_new').checked = S.alNew; $('al_band').checked = S.alBand; $('al_mode').checked = S.alMode;
-  $('al_sound').checked = S.alSound; $('al_notify').checked = S.alNotify;
+  $('al_unconf').checked = S.alUnconf !== false; $('al_chal').checked = !!S.alChal; $('al_grid').checked = !!S.alGrid; $('al_card').checked = S.alCard !== false;
+  $('al_sound').checked = S.alSound; $('al_notify').checked = S.alNotify; $('al_voice').checked = !!S.alVoice;
   fillFilters(); drawSetMenu(); fillSettingsTab(); drawBandMode(); drawAlarmSetup();
 }
 function setFs(d) { S.fs = Math.max(14, Math.min(48, (+S.fs || 24) + d)); saveS(); applyS(); if (effFs < S.fs) hint('Text size ' + S.fs + ', shown at ' + effFs + ' to fit the window width'); }
